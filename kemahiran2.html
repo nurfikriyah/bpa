@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Buku Log Lencana Kemahiran Kelana - Nur Fikriyah (PTSS)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            scout: {
+              purple: '#512275',
+              darkPurple: '#361153',
+              lightPurple: '#F3E8FF',
+              gold: '#F59E0B',
+              amber: '#D97706',
+              green: '#15803D',
+              emerald: '#059669',
+              slate: '#1E293B',
+              bgLight: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-pattern {
+      background: linear-gradient(135deg, #361153 0%, #512275 50%, #065F46 100%);
+    }
+
+    .badge-glow {
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Print View Customization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .shadow-xl, .shadow-2xl, .shadow-lg, .shadow-md {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+  <!-- TOP HEADER NOTIFICATION BAR -->
+  <aside aria-label="Pengumuman Rasmi" class="no-print bg-gradient-to-r from-scout-darkPurple via-scout-purple to-emerald-900 text-white text-xs py-2 px-4 border-b border-purple-900/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-400 text-slate-900 px-2 py-0.5 rounded font-bold uppercase tracking-wider text-[10px]">Rasmi</span>
+        <span class="font-medium">Krew Pengakap Kelanasiswa Politeknik Tuanku Syed Sirajuddin (PTSS) • Perlis</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] text-purple-200">
+        <span><i class="fa-solid fa-award text-amber-300 mr-1"></i> Skim Lencana Kemahiran Kelana PPM</span>
+        <span>•</span>
+        <span class="font-mono bg-white/10 px-2 py-0.5 rounded">18DCS24F1025</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NAVIGATION BAR -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Branding -->
+        <a href="#profil" class="flex items-center gap-3 group">
+          <img
+            src="ptss.jpeg"
+            alt="Logo KSM PTSS"
+            class="w-21 h-11 object-contain"
+        >
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900 tracking-tight">E-PELAPORAN</span>
+              <span class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold">PTSS</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Lencana Kemahiran • Nur Fikriyah</p>
+          </div>
+        </a>
+
+          <!-- MULA KOMEN SINI -->
+      <!-- Butang Nota Penilai -->
+<div class="flex justify-end mb-3">
+    <button onclick="openNoteModal()"
+        class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg shadow-md font-semibold">
+        <i class="fa-solid fa-pen-to-square mr-2"></i>
+        ~Penilai BPA~ Klik untuk Hantar Komen 
+    </button>
+</div>
+
+<!-- Tajuk -->
+<!-- Pop-up Nota -->
+<div id="noteModal"
+    class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-stone-800">
+                Nota Penilai BPA
+            </h3>
+            <button onclick="closeNoteModal()"
+                class="text-gray-500 hover:text-red-500 text-2xl">
+                &times;
+            </button>
+        </div>
+
+        <form id="noteForm"
+            action="https://script.google.com/macros/s/AKfycbw435vNcEZkd0OwaHK0qlgiu2xaDDOebtFGrVqWmUu_qGIAbsG9W-QkLyFGjAiHd_Zh/exec"
+            method="POST"
+            target="emailFrame">
+
+            <label class="block text-sm font-semibold mb-2">
+                Catatan / Komen
+            </label>
+
+            <textarea name="note"
+                id="noteText"
+                rows="6"
+                required
+                placeholder="Masukkan nota atau komen penilai di sini..."
+                class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+
+            <div class="flex justify-end gap-2 mt-5">
+                <button type="button"
+                    onclick="closeNoteModal()"
+                    class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>
+                    Hantar Nota
+                </button>
+            </div>
+        </form>
+
+        <p id="noteStatus" class="text-sm text-green-600 mt-3 hidden">
+            Permintaan penghantaran nota telah dihantar.
+        </p>
+
+    </div>
+</div>
+
+<!-- Frame penghantaran -->
+<iframe name="emailFrame" class="hidden"></iframe>
+
+<script>
+function openNoteModal() {
+    document.getElementById('noteModal').classList.remove('hidden');
+    document.getElementById('noteModal').classList.add('flex');
+}
+
+function closeNoteModal() {
+    document.getElementById('noteModal').classList.add('hidden');
+    document.getElementById('noteModal').classList.remove('flex');
+}
+
+document.getElementById('noteForm').addEventListener('submit', function() {
+
+    document.getElementById('noteStatus').classList.remove('hidden');
+
+    // Tutup pop-up selepas 5 saat
+    setTimeout(function() {
+        closeNoteModal();
+
+        // Clear kandungan nota
+        document.getElementById('noteText').value = '';
+
+        // Reset mesej status
+        document.getElementById('noteStatus').classList.add('hidden');
+
+    }, 3000);
+
+});
+</script>
+       <!-- TAMAT KOMEN SINI -->
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium text-slate-600">
+          <a href="#profil" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Profil</a>
+          <a href="#rekod-khemah" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Rekod Perkhemahan</a>
+          <a href="#projek-perintis" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Projek Perintis</a>
+          <a href="#kawad-section" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Kawad</a>
+          <a href="#flipbook-section" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Flipbook Laporan</a>
+          <a href="#pengesahan" class="px-3 py-2 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors">Pengesahan</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & CALON BANNER -->
+  <section class="hero-pattern text-white py-14 sm:py-20 relative overflow-hidden">
+    <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-20 -top-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Hero Text -->
+        <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/15">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Portfolio Rasmi Penilaian Lencana Kemahiran Kelana</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight leading-tight">
+            Pelaporan Portfolio & Rekod Amali <br>
+            <span class="text-amber-300">Lencana Kemahiran Kelana</span>
+          </h1>
+
+          <p class="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            Dokumentasi lengkap merangkumi amali binaan projek perintis, pengurusan kuartermaster, kemahiran kawad, navigasi orienteering peta kampus PTSS, ikhtiar hidup serta penyertaan aktif ekspedisi berprestij kebangsaan MaIPRO dan penganjuran Kursus Kemahiran Kelanasiswa.
+          </p>
+
+          <!-- Key Stats Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-xl mx-auto lg:mx-0">
+            <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-amber-300">12</span>
+              <span class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Malam Khemah (Min: 10)</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-emerald-300">7</span>
+              <span class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Modul Kemahiran</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 text-center">
+              <span class="block text-2xl sm:text-3xl font-black text-amber-300">4</span>
+              <span class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Program & Ekspedisi</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 text-center">
+              <span class="block text-xl sm:text-2xl font-black text-purple-200">JUARA</span>
+              <span class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">MaIPRO 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Student Credential Card -->
+        <div id="profil" class="lg:col-span-4">
+          <div class="bg-white rounded-3xl p-6 text-slate-800 shadow-2xl border-4 border-amber-300/40 relative">
+            <div class="absolute -top-3.5 right-6 bg-emerald-600 text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-certificate"></i> Calon Kelanasiswa
+            </div>
+
+            <div class="flex items-center gap-4 border-b border-slate-100 pb-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-md">
+                    <img
+                      src="profil.jpeg"
+                      alt="Profil Nur Fikriyah binti Zulkifli"
+                      class="w-full h-full object-cover"
+                    >
+                  </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-900 leading-tight">Nur Fikriyah binti Zulkifli</h2>
+                <div class="inline-block font-mono text-xs bg-purple-50 text-purple-900 font-bold px-2 py-0.5 rounded mt-1 border border-purple-200">
+                  18DCS24F1025
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-400">Institusi:</span>
+                <span class="font-semibold text-slate-800 text-right">Politeknik Tuanku Syed Sirajuddin</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-400">Daerah - No Kumpulan:</span>
+                <span class="font-semibold text-slate-800">Krew Kelanasiswa PTSS - 66</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-400">Negeri:</span>
+                <span class="font-semibold text-slate-800">Kelanasiswa Malaysia</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-400">Lencana Dinilai:</span>
+                <span class="font-bold text-emerald-700">Lencana Kemahiran Kelana</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-slate-400">Status Kelayakan:</span>
+                <span class="inline-flex items-center gap-1 text-emerald-600 font-bold">
+                  <i class="fa-solid fa-circle-check"></i> Memenuhi Syarat (12 Mlm)
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
+              <span class="text-[11px] text-slate-500 font-medium">Diperakui mengikut nasihat Pemimpin Kelanasiswa PTSS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN BODY LAYOUT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full space-y-16">
+
+    <!-- 1. JADUAL RINGKASAN AKTIVITI BERKHEMAH -->
+    <section id="rekod-khemah" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-slate-200 gap-3">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md">Prasyarat Mandatori</span>
+          <h2 class="text-2xl font-bold font-display text-slate-900 mt-2">Ringkasan Aktiviti Berkhemah Calon</h2>
+          <p class="text-xs text-slate-500">Syarat minimum skim Lencana Kemahiran: Sekurang-kurangnya 10 malam perkhemahan bertaraf kepengakapan.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+            <i class="fa-solid fa-bed text-sm"></i>
+            <span>Jumlah Disahkan: 12 Malam</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Content -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-700 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-4 px-5 text-center w-14">Bil</th>
+                <th class="py-4 px-5">Nama Aktiviti / Ekspedisi</th>
+                <th class="py-4 px-5">Tarikh Pelaksanaan</th>
+                <th class="py-4 px-5">Lokasi Tapak Perkhemahan</th>
+                <th class="py-4 px-5 text-center">Tempoh Hari</th>
+                <th class="py-4 px-5 text-center">Bilangan Malam</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+              <!-- Item 1 -->
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-4 px-5 text-center font-mono font-bold text-slate-400">01</td>
+                <td class="py-4 px-5 font-bold text-slate-900">
+                  Malaysian Polytechnic Rivers Challenge (MaIPRO) 2024
+                  <span class="block text-xs font-normal text-slate-500">Cabaran kemahiran kebangsaan (5 peserta wakil PTSS)</span>
+                </td>
+                <td class="py-4 px-5 whitespace-nowrap">11 – 14 Oktober 2024</td>
+                <td class="py-4 px-5">Politeknik Sultan Salahuddin Abdul Aziz Shah (PSA), Selangor</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">4 Hari</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">3 Malam</span>
+                </td>
+              </tr>
+
+              <!-- Item 2 -->
+              <tr class="hover:bg-slate-50/80 transition-colors bg-amber-50/20">
+                <td class="py-4 px-5 text-center font-mono font-bold text-amber-500">02</td>
+                <td class="py-4 px-5 font-bold text-slate-900">
+                  Malaysian Polytechnic Rivers Challenge (MaIPRO) 2025
+                  <span class="block text-xs font-normal text-amber-700 font-semibold">🏆 Juara Keseluruhan Kebangsaan • Campsite Terbaik (8 peserta)</span>
+                </td>
+                <td class="py-4 px-5 whitespace-nowrap">30 Mei – 4 Jun 2025</td>
+                <td class="py-4 px-5">PTSS Perlis & Politeknik Port Dickson (Pantai PD), N. Sembilan</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">6 Hari</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-xs">5 Malam</span>
+                </td>
+              </tr>
+
+              <!-- Item 3 -->
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-4 px-5 text-center font-mono font-bold text-slate-400">03</td>
+                <td class="py-4 px-5 font-bold text-slate-900">
+                  Kursus Kemahiran Kelana Sesi 2: 2025/2026
+                  <span class="block text-xs font-normal text-slate-500">Urus Setia Pendaftaran & Pengurusan Jamuan (25 peserta)</span>
+                </td>
+                <td class="py-4 px-5 whitespace-nowrap">27 – 29 Mac 2026</td>
+                <td class="py-4 px-5">Pusat Islam, Politeknik Tuanku Syed Sirajuddin (PTSS)</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">3 Hari</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">2 Malam</span>
+                </td>
+              </tr>
+
+              <!-- Item 4 -->
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-4 px-5 text-center font-mono font-bold text-slate-400">04</td>
+                <td class="py-4 px-5 font-bold text-slate-900">
+                  Kursus Kemahiran Kelana Sesi 1: 2026/2027
+                  <span class="block text-xs font-normal text-slate-500">JK Fotografi, Juri Projek Perintis & JK Pertolongan Cemas (60 peserta)</span>
+                </td>
+                <td class="py-4 px-5 whitespace-nowrap">18 – 20 September 2026</td>
+                <td class="py-4 px-5">Pusat Islam & Dataran PTSS, Arau, Perlis</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">3 Hari</td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">2 Malam</span>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot class="bg-slate-100/80 text-slate-900 font-bold text-xs sm:text-sm border-t-2 border-slate-300">
+              <tr>
+                <td colspan="5" class="py-4 px-5 text-right uppercase tracking-wider">Jumlah Keseluruhan Bermalam Diiktiraf:</td>
+                <td class="py-4 px-5 text-center text-emerald-800 text-sm font-black whitespace-nowrap">
+                  <span class="bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl shadow-sm">12 Malam</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-purple-600"></i>
+            <span>Kelayakan perkhemahan telah diverifikasi dan melepasi tanda aras minimum 10 malam.</span>
+          </div>
+          <span class="font-semibold text-slate-700">Persekutuan Pengakap Malaysia (Kelanasiswa PTSS)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. PROJEK PERINTIS (MENARA, DA VINCI BRIDGE & BUAIAN) -->
+    <section id="projek-perintis" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between pb-4 border-b border-slate-200 gap-3">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md">Amali & Model Struktur</span>
+          <h2 class="text-2xl font-bold font-display text-slate-900 mt-2">B. Projek Perintis</h2>
+          <p class="text-xs text-slate-500">Dokumentasi binaan lapangan serta model skala bagi struktur Menara, Da Vinci Bridge, dan Buaian.</p>
+        </div>
+        <button onclick="openModal('modal-pioneering')" class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 bg-purple-900 hover:bg-purple-800 text-white rounded-xl transition shadow-sm w-fit">
+          <i class="fa-solid fa-file-lines"></i> Laporan & Refleksi
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Menara -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 bg-gradient-to-r from-purple-900 to-purple-800 text-white">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full">Struktur 01</span>
+            <h3 class="font-display font-bold text-lg mt-1.5">Menara</h3>
+            <p class="text-xs text-purple-200">Binaan menara segi tiga lapangan & model skala</p>
+          </div>
+          
+          <div class="p-5 space-y-4 flex-grow">
+            <!-- Binaan Lapangan (p1a.jpg & p1b.jpg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-campground text-purple-700"></i> Binaan Lapangan
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p1a.jpg" alt="Binaan Menara 1" onerror="this.src='https://placehold.co/400x300/f3e8ff/512275?text=p1a.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Menara (p1a)</figcaption>
+                </figure>
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p1b.jpg" alt="Binaan Menara 2" onerror="this.src='https://placehold.co/400x300/f3e8ff/512275?text=p1b.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Menara (p1b)</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Model Menara (m1.jpeg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-cube text-amber-600"></i> Model Menara
+              </p>
+              <figure class="group relative rounded-xl overflow-hidden border border-amber-200 bg-amber-50/50 aspect-[16/10]">
+                <img src="m1.jpeg" alt="Model Menara" onerror="this.src='https://placehold.co/600x375/fef3c7/92400e?text=m1.jpeg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <figcaption class="absolute bottom-0 inset-x-0 bg-amber-950/80 text-amber-100 text-[10px] px-2.5 py-1 font-medium">Model Skala Menara (m1.jpeg)</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Da Vinci Bridge -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 bg-gradient-to-r from-emerald-800 to-emerald-700 text-white">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full">Struktur 02</span>
+            <h3 class="font-display font-bold text-lg mt-1.5">Da Vinci Bridge</h3>
+            <p class="text-xs text-emerald-100">Jambatan tanpa ikatan (self-supporting) & model skala</p>
+          </div>
+          
+          <div class="p-5 space-y-4 flex-grow">
+            <!-- Binaan Lapangan (p2a.jpeg & p2b.jpg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-bridge text-emerald-700"></i> Binaan Lapangan
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p2a.jpeg" alt="Da Vinci Bridge 1" onerror="this.src='https://placehold.co/400x300/d1fae5/065f46?text=p2a.jpeg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Bridge (p2a)</figcaption>
+                </figure>
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p2b.jpg" alt="Da Vinci Bridge 2" onerror="this.src='https://placehold.co/400x300/d1fae5/065f46?text=p2b.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Bridge (p2b)</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Model Bridge (m2.jpeg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-cube text-amber-600"></i> Model Bridge
+              </p>
+              <figure class="group relative rounded-xl overflow-hidden border border-amber-200 bg-amber-50/50 aspect-[16/10]">
+                <img src="m2.jpeg" alt="Model Da Vinci Bridge" onerror="this.src='https://placehold.co/600x375/fef3c7/92400e?text=m2.jpeg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <figcaption class="absolute bottom-0 inset-x-0 bg-amber-950/80 text-amber-100 text-[10px] px-2.5 py-1 font-medium">Model Skala Bridge (m2.jpeg)</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Buaian -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 bg-gradient-to-r from-slate-800 to-slate-700 text-white">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full">Struktur 03</span>
+            <h3 class="font-display font-bold text-lg mt-1.5">Buaian</h3>
+            <p class="text-xs text-slate-300">Struktur sokongan segi tiga gantung & model skala</p>
+          </div>
+          
+          <div class="p-5 space-y-4 flex-grow">
+            <!-- Binaan Lapangan (p3a.jpg & p3b.jpg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-tree text-slate-700"></i> Binaan Lapangan
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p3a.jpg" alt="Binaan Buaian 1" onerror="this.src='https://placehold.co/400x300/e2e8f0/1e293b?text=p3a.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Buaian (p3a)</figcaption>
+                </figure>
+                <figure class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+                  <img src="p3b.jpg" alt="Binaan Buaian 2" onerror="this.src='https://placehold.co/400x300/e2e8f0/1e293b?text=p3b.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/70 text-white text-[10px] px-2 py-1 font-medium">Buaian (p3b)</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Model Buaian (m3.jpeg) -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-cube text-amber-600"></i> Model Buaian
+              </p>
+              <figure class="group relative rounded-xl overflow-hidden border border-amber-200 bg-amber-50/50 aspect-[16/10]">
+                <img src="m3.jpeg" alt="Model Buaian" onerror="this.src='https://placehold.co/600x375/fef3c7/92400e?text=m3.jpeg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <figcaption class="absolute bottom-0 inset-x-0 bg-amber-950/80 text-amber-100 text-[10px] px-2.5 py-1 font-medium">Model Skala Buaian (m3.jpeg)</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- C, D, E, F: MODUL KEMAHIRAN LAPANGAN -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- C. KAWAD -->
+      <section id="kawad-section" class="scroll-mt-24 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] uppercase font-extrabold tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md">Disiplin & Keseragaman</span>
+              <h2 class="text-xl font-bold font-display text-slate-900 mt-1.5">C. Kawad</h2>
+              <p class="text-xs text-slate-500">Latihan kawad kaki asas dan kawad tongkat Kelanasiswa.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="k1.jpg" alt="Aktiviti Kawad 1" onerror="this.src='https://placehold.co/500x375/f3e8ff/512275?text=k1.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Sesi Kawad (k1.jpg)</figcaption>
+            </figure>
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="k2.jpg" alt="Aktiviti Kawad 2" onerror="this.src='https://placehold.co/500x375/f3e8ff/512275?text=k2.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Kawad Tongkat (k2.jpg)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+          Melatih keseragaman pergerakan, koordinasi kumpulan, kepatuhan terhadap hukuman kawad, serta pengendalian tongkat pengakap dengan kemas dan berdisiplin.
+        </p>
+      </section>
+
+      <!-- D. ORIENTERING -->
+      <section id="orientering-section" class="scroll-mt-24 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] uppercase font-extrabold tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Navigasi & Peta</span>
+              <h2 class="text-xl font-bold font-display text-slate-900 mt-1.5">D. Orientering</h2>
+              <p class="text-xs text-slate-500">Pembacaan peta skala 1:10,000 dan penggunaan kompas.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="o1.jpg" alt="Aktiviti Orientering 1" onerror="this.src='https://placehold.co/500x375/d1fae5/065f46?text=o1.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Navigasi Peta & Kompas (o1.jpg)</figcaption>
+            </figure>
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="o2.jpg" alt="Aktiviti Orientering 2" onerror="this.src='https://placehold.co/500x375/d1fae5/065f46?text=o2.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Penentuan Checkpoint (o2.jpg)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+          Mengaplikasikan teknik melaras kompas, membaca bearing darjah, mentafsir simbol peta kampus PTSS, serta mengesan titik kawalan secara berkumpulan.
+        </p>
+      </section>
+
+      <!-- E. IKHTIAR HIDUP -->
+      <section id="ikhtiar-hidup-section" class="scroll-mt-24 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] uppercase font-extrabold tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">Survival & Rimba</span>
+              <h2 class="text-xl font-bold font-display text-slate-900 mt-1.5">E. Ikhtiar Hidup</h2>
+              <p class="text-xs text-slate-500">Masakan rimba (Backwoods Cooking) dan penyalaan api.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="e1.jpg" alt="Aktiviti Ikhtiar Hidup 1" onerror="this.src='https://placehold.co/500x375/fef3c7/92400e?text=e1.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Masakan Rimba (e1.jpg)</figcaption>
+            </figure>
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="e2.jpg" alt="Aktiviti Ikhtiar Hidup 2" onerror="this.src='https://placehold.co/500x375/fef3c7/92400e?text=e2.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Penyediaan Bara & Hidangan (e2.jpg)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+          Memanfaatkan bahan semula jadi seperti daun hutan, ranting kayu dan bara api bagi menyediakan roti lilit serta masakan tanpa perkakas dapur moden.
+        </p>
+      </section>
+
+      <!-- F. PENANGGARAN -->
+      <section id="penanggaran-section" class="scroll-mt-24 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] uppercase font-extrabold tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">Ukuran & Pemerhatian</span>
+              <h2 class="text-xl font-bold font-display text-slate-900 mt-1.5">F. Penanggaran</h2>
+              <p class="text-xs text-slate-500">Anggaran jarak, tinggi objek dan ukuran tanpa alat digital.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="f1.jpg" alt="Aktiviti Penanggaran 1" onerror="this.src='https://placehold.co/500x375/e0f2fe/075985?text=f1.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Amali Penanggaran Lapangan (f1.jpg)</figcaption>
+            </figure>
+            <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
+              <img src="f2.jpg" alt="Aktiviti Penanggaran 2" onerror="this.src='https://placehold.co/500x375/e0f2fe/075985?text=f2.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <figcaption class="absolute bottom-0 inset-x-0 bg-slate-900/75 text-white text-[11px] px-3 py-1.5 font-medium">Pengukuran & Semakan (f2.jpg)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed">
+          Menggunakan ukuran anatomi badan, kaedah nisbah geometri dan pemerhatian visual untuk menganggarkan jarak serta ketinggian dengan peratusan ralat yang minimum.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- FLIPBOOK LAPORAN KEMAHIRAN -->
+    <section id="flipbook-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between pb-4 border-b border-slate-200 gap-3">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md">E-Buku Log Digital</span>
+          <h2 class="text-2xl font-bold font-display text-slate-900 mt-2">Flipbook Laporan Kemahiran</h2>
+          <p class="text-xs text-slate-500">Paparan interaktif laporan lengkap Lencana Kemahiran Kelana dalam format buku digital.</p>
+        </div>
+        <a href="https://heyzine.com/flip-book/d42eb02adb.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition shadow-sm w-fit">
+          <i class="fa-solid fa-up-right-from-square"></i> Buka Di Tab Baru
+        </a>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3 sm:p-5">
+        <div class="w-full h-[500px] sm:h-[650px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+          <iframe
+            src="https://heyzine.com/flip-book/d42eb02adb.html"
+            title="Flipbook Laporan Lencana Kemahiran"
+            class="w-full h-full border-0"
+            allowfullscreen="allowfullscreen"
+            scrolling="no">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGESAHAN RASMI -->
+    <section id="pengesahan" class="scroll-mt-24">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Perakuan Rasmi</span>
+          <h2 class="text-2xl font-bold font-display text-slate-900 mt-2">Pengesahan Laporan & Aktiviti</h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed mb-8 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          Saya, <strong>Nur Fikriyah binti Zulkifli (18DCS24F1025)</strong> mengakui bahawa laporan ini adalah hasil kerja sendiri serta disediakan mengikut nasihat pemimpin Kelanasiswa.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-12">Disediakan oleh:</p>
+            <div class="border-t border-slate-400 pt-2">
+              <p class="font-bold text-sm text-slate-900">NUR FIKRIYAH BINTI ZULKIFLI</p>
+              <p class="text-xs font-mono text-slate-600">18DCS24F1025 • Krew Kelanasiswa PTSS</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-12">Disahkan oleh:</p>
+            <div class="border-t border-slate-400 pt-2">
+              <p class="font-bold text-sm text-slate-900">PEMIMPIN KELANASISWA PTSS</p>
+              <p class="text-xs text-slate-600">Politeknik Tuanku Syed Sirajuddin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-bold text-white">E-PELAPORAN LENCANA KEMAHIRAN KELANA</span> • Krew Kelanasiswa PTSS
+      </div>
+      <div>
+        Nur Fikriyah binti Zulkifli (18DCS24F1025)
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LAPORAN & REFLEKSI PROJEK PERINTIS -->
+  <div id="modal-pioneering" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 sm:p-8">
+      <div class="flex justify-between items-start border-b border-slate-200 pb-4 mb-5">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">Laporan & Refleksi</span>
+          <h3 class="text-xl font-bold font-display text-slate-900 mt-1">Pembinaan Projek Perintis</h3>
+        </div>
+        <button onclick="closeModal('modal-pioneering')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center text-lg font-bold transition">&times;</button>
+      </div>
+
+      <div class="space-y-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-2 text-purple-800">Objektif Program</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Meningkatkan kemahiran peserta dalam merancang dan membina struktur menara, jambatan Da Vinci, dan buaian menggunakan bahan yang disediakan.</li>
+            <li>Menggalakkan kreativiti dan pemikiran kritis dalam menghasilkan binaan yang kukuh dan stabil.</li>
+            <li>Memupuk semangat kerjasama, komunikasi dan pembahagian tugas dalam kalangan ahli kumpulan.</li>
+            <li>Mengaplikasikan konsep asas keseimbangan, kekuatan struktur dan ketepatan ikatan dalam pembinaan projek perintis.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-2 text-purple-800">Laporan Program</h4>
+          <p>Aktiviti dilaksanakan secara berkumpulan. Setiap kumpulan diberikan bahan yang sesuai untuk membina struktur lapangan serta model skala bagi Menara, Da Vinci Bridge, dan Buaian. Ahli kumpulan berbincang untuk menentukan reka bentuk, membahagikan tugasan serta melaksanakan proses pembinaan secara bersama. Binaan dinilai berdasarkan aspek kestabilan, kekemasan ikatan, kreativiti dan kemampuan mengekalkan struktur.</p>
+        </div>
+
+        <div class="bg-purple-50/70 p-4 rounded-2xl border border-purple-100">
+          <h4 class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-2 text-purple-900">Refleksi Kendiri</h4>
+          <p>Aktiviti pembinaan projek perintis memberikan pengalaman yang baik dalam mengaplikasikan kemahiran kerja berpasukan dan penyelesaian masalah. Setiap ahli perlu memainkan peranan serta berkomunikasi dengan baik bagi memastikan pembinaan dapat diselesaikan. Aktiviti ini menunjukkan bahawa perancangan teliti, pembahagian tugas dan kerjasama amat penting untuk menghasilkan struktur yang stabil.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal('modal-pioneering')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+  </script>
+</body>
+</html>
