@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Perkhidmatan Kelanasiswa - Nur Fikriyah binti Zulkifli</title>
+    <!-- Memuatkan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuatkan Fon Inter & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Gaya khas untuk cetakan laporan */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+        }
+        /* Animasi halus untuk modal */
+        .modal-enter {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Pengepala Utama (Header) -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <img
+                    src="ptss.jpeg"
+                    alt="Logo KSM PTSS"
+                    class="w-21 h-11 object-contain"
+                >
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium mb-3">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span>Kelanasiswa Malaysia • Daerah Politeknik Tuanku Syed Sirajuddin</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                        Rekod & Pelaporan Lencana Perkhidmatan
+                    </h1>
+                    <p class="mt-1 text-slate-300 text-sm sm:text-base">
+                        Disediakan oleh: <span class="font-semibold text-white">Nur Fikriyah binti Zulkifli</span> (No. Matrik: 18DCS24F1025)
+                    </p>
+                </div>
+
+                <!-- Maklumat Pengesahan & Butang Cetak -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                    <div class="text-xs sm:text-sm">
+                        <p class="text-slate-300">Disahkan oleh:</p>
+                        <p class="font-semibold text-white">Dr. Azizee bin Aziz</p>
+                        <p class="text-indigo-200 text-xs">Pesuruhjaya Daerah KSM PTSS</p>
+                    </div>                </div>
+                <!-- Butang Nota Penilai BPA -->
+            <button onclick="openNoteModal()"
+                class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg shadow-md font-semibold text-sm">
+                <i class="fa-solid fa-pen-to-square mr-2"></i>
+                ~ Komen di sini ~ Penilai BPA
+            </button>
+            </div>
+        </div>
+    </header>
+
+     <!-- POP-UP NOTA PENILAI -->
+    <div id="noteModal"
+        class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-stone-800">
+                    Nota Penilai BPA
+                </h3>
+
+                <button onclick="closeNoteModal()"
+                    class="text-gray-500 hover:text-red-500 text-2xl">
+                    &times;
+                </button>
+            </div>
+
+            <form id="noteForm"
+                action="https://script.google.com/macros/s/AKfycbw435vNcEZkd0OwaHK0qlgiu2xaDDOebtFGrVqWmUu_qGIAbsG9W-QkLyFGjAiHd_Zh/exec"
+                method="POST"
+                target="emailFrame">
+
+                <label class="block text-sm font-semibold mb-2">
+                    Catatan / Komen
+                </label>
+
+                <textarea name="note"
+                    id="noteText"
+                    rows="6"
+                    required
+                    placeholder="Masukkan nota atau komen penilai di sini..."
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+
+                <div class="flex justify-end gap-2 mt-5">
+
+                    <button type="button"
+                        onclick="closeNoteModal()"
+                        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">
+                        Batal
+                    </button>
+
+                    <button type="submit"
+                        class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold">
+                        <i class="fa-solid fa-paper-plane mr-2"></i>
+                        Hantar Nota
+                    </button>
+
+                </div>
+            </form>
+
+            <p id="noteStatus" class="text-sm text-green-600 mt-3 hidden">
+                Permintaan penghantaran nota telah dihantar.
+            </p>
+
+        </div>
+    </div>
+
+    
+    <!-- Frame Penghantaran -->
+    <iframe name="emailFrame" class="hidden"></iframe>
+
+    <!-- SCRIPT NOTA -->
+    <script>
+    function openNoteModal() {
+        document.getElementById('noteModal').classList.remove('hidden');
+        document.getElementById('noteModal').classList.add('flex');
+    }
+
+    function closeNoteModal() {
+        document.getElementById('noteModal').classList.add('hidden');
+        document.getElementById('noteModal').classList.remove('flex');
+    }
+
+    document.getElementById('noteForm').addEventListener('submit', function() {
+
+        document.getElementById('noteStatus').classList.remove('hidden');
+
+        setTimeout(function() {
+
+            closeNoteModal();
+
+            document.getElementById('noteText').value = '';
+
+            document.getElementById('noteStatus').classList.add('hidden');
+
+        }, 3000);
+
+    });
+    </script>
+    <!-- Kandungan Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Kad Statistik Ringkasan -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Kad Jumlah Keseluruhan -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Keseluruhan</span>
+                    <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="text-3xl font-bold text-slate-900" id="stat-total-hours">333 Jam</div>
+                    <p class="text-xs text-slate-500 mt-1"><span id="stat-total-programs" class="font-medium text-slate-700">30</span> Program Disertai</p>
+                </div>
+            </div>
+
+            <!-- Kad Bahagian A -->
+            <div onclick="filterByCategory('A')" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-rose-300 shadow-sm transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-rose-600">Bahagian A</span>
+                    <div class="p-2 bg-rose-50 text-rose-600 rounded-lg group-hover:bg-rose-100 transition">
+                        <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h3 class="text-sm font-semibold text-slate-800">Bantu Mula</h3>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-slate-900">7 Jam</span>
+                        <span class="text-xs text-slate-500">(2 Program)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kad Bahagian B -->
+            <div onclick="filterByCategory('B')" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-300 shadow-sm transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Bahagian B</span>
+                    <div class="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h3 class="text-sm font-semibold text-slate-800">Kebajikan Am (Wajib)</h3>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-slate-900">281 Jam</span>
+                        <span class="text-xs text-slate-500">(19 Program)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kad Bahagian C -->
+            <div onclick="filterByCategory('C')" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-emerald-300 shadow-sm transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Bahagian C</span>
+                    <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-emerald-100 transition">
+                        <i data-lucide="trees" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h3 class="text-sm font-semibold text-slate-800">Pemeliharaan Alam</h3>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-slate-900">19 Jam</span>
+                        <span class="text-xs text-slate-500">(6 Program)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kad Bahagian D -->
+            <div onclick="filterByCategory('D')" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-300 shadow-sm transition cursor-pointer group">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Bahagian D</span>
+                    <div class="p-2 bg-amber-50 text-amber-600 rounded-lg group-hover:bg-amber-100 transition">
+                        <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h3 class="text-sm font-semibold text-slate-800">Kebajikan</h3>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-slate-900">26 Jam</span>
+                        <span class="text-xs text-slate-500">(3 Program)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kawalan Carian & Penapis -->
+        <section class="no-print bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Tab Penapis Kategori -->
+                <div class="flex flex-wrap gap-2" id="category-tabs">
+                    <button data-cat="ALL" class="tab-btn active px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white transition cursor-pointer">
+                        Semua Bahagian (30)
+                    </button>
+                    <button data-cat="A" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Bhg A: Bantu Mula (2)
+                    </button>
+                    <button data-cat="B" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Bhg B: Kebajikan Am (19)
+                    </button>
+                    <button data-cat="C" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Bhg C: Alam Sekitar (6)
+                    </button>
+                    <button data-cat="D" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Bhg D: Kebajikan (3)
+                    </button>
+                    <button data-cat="FLIPBOOK" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Flipbook Laporan Penuh</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKSYEN INFOGRAFIK: NOTA RAWATAN KECEMASAN & BANTU MULA (10 TOPIK) -->
+        <section id="first-aid-infographic" class="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+            <!-- Pengepala Infografik -->
+            <div class="bg-gradient-to-r from-rose-700 via-red-600 to-rose-800 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="p-3 bg-white/15 backdrop-blur-xs rounded-xl border border-white/20 shrink-0">
+                        <i data-lucide="cross" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold uppercase tracking-wider mb-1">
+                            <span>Modul Rujukan Bantu Mula</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold tracking-tight">Infografik Nota Rawatan Kecemasan</h2>
+                        <p class="text-xs sm:text-sm text-rose-100 mt-0.5">Panduan visual 10 teras utama pertolongan cemas & pengurusan kecemasan.</p>
+                    </div>
+                </div>
+                <button onclick="toggleInfographicBody()" id="toggle-infographic-btn" class="no-print self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition cursor-pointer">
+                    <span id="toggle-infographic-text">Sembunyi Nota</span>
+                    <i data-lucide="chevron-up" id="toggle-infographic-icon" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Kandungan Infografik -->
+            <div id="infographic-body" class="p-5 sm:p-6 space-y-6 bg-slate-50/50">
+                <!-- Navigasi Pil 10 Topik -->
+                <div class="no-print flex flex-wrap gap-1.5 pb-3 border-b border-slate-200" id="infographic-pills">
+                    <button onclick="selectInfographicTopic(1)" data-topic="1" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white shadow-2xs transition cursor-pointer">1. Tujuan & Peraturan</button>
+                    <button onclick="selectInfographicTopic(2)" data-topic="2" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">2. Struktur Tubuh</button>
+                    <button onclick="selectInfographicTopic(3)" data-topic="3" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">3. Peredaran Darah</button>
+                    <button onclick="selectInfographicTopic(4)" data-topic="4" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">4. Luka & Pendarahan</button>
+                    <button onclick="selectInfographicTopic(5)" data-topic="5" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">5. Gigitan & Sengatan</button>
+                    <button onclick="selectInfographicTopic(6)" data-topic="6" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">6. Keracunan</button>
+                    <button onclick="selectInfographicTopic(7)" data-topic="7" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">7. Sistem Pernafasan</button>
+                    <button onclick="selectInfographicTopic(8)" data-topic="8" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">8. Pemulihan Pernafasan</button>
+                    <button onclick="selectInfographicTopic(9)" data-topic="9" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">9. Patah Tulang & Anduh</button>
+                    <button onclick="selectInfographicTopic(10)" data-topic="10" class="info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer">10. Peti Pertolongan Cemas</button>
+                </div>
+
+                <!-- Bekas Paparan Kad Infografik -->
+                <div id="infographic-content-area" class="transition-all">
+                    <!-- Kandungan topik akan dijana secara dinamik oleh JavaScript -->
+                </div>
+
+                <!-- Bar Navigasi Bawah Infografik -->
+                <div class="no-print flex items-center justify-between pt-2 text-xs text-slate-500">
+                    <button onclick="navigateTopic(-1)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium transition cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        <span>Topik Sebelumnya</span>
+                    </button>
+                    <span id="topic-counter" class="font-semibold text-slate-700">Topik 1 daripada 10</span>
+                    <button onclick="navigateTopic(1)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-medium transition cursor-pointer">
+                        <span>Topik Seterusnya</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bar Status Ringkasan Paparan -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white px-5 py-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div>
+                <h2 class="text-base font-bold text-slate-900" id="table-title">Pelaporan Mengikut Kategori Bahagian</h2>
+                <p class="text-xs text-slate-500">Klik pada mana-mana baris aktiviti untuk membaca objektif, ringkasan, dan refleksi diri.</p>
+            </div>
+            <div class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-lg self-start sm:self-auto" id="filtered-summary">
+                Jumlah Paparan: 30 aktiviti (333 Jam)
+            </div>
+        </div>
+
+        <!-- Bekas Utama Jadual-Jadual Mengikut Kategori -->
+        <section id="categorized-sections" class="space-y-8">
+            <!-- Jadual berasingan bagi setiap kategori akan dijana melalui JavaScript -->
+        </section>
+
+        <!-- Paparan Flipbook Laporan Penuh -->
+        <section id="flipbook-section" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-50/70 border-b border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-indigo-100 text-indigo-700 shrink-0">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-indigo-950">Flipbook Laporan Perkhidmatan Penuh</h3>
+                        <p class="text-xs text-slate-600">Paparan digital buku laporan lengkap berserta lampiran gambar dan sijil asal.</p>
+                    </div>
+                </div>
+                <a href="https://heyzine.com/flip-book/774c773567.html" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-lg transition shadow-2xs self-start sm:self-center">
+                    <span>Buka Skrin Penuh</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+            <div class="w-full bg-slate-100">
+                <iframe src="https://heyzine.com/flip-book/774c773567.html" 
+                        class="w-full h-[75vh] min-h-[550px] border-0" 
+                        allowfullscreen="allowfullscreen" 
+                        scrolling="no" 
+                        title="Flipbook Laporan Perkhidmatan Kelanasiswa">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-8">
+        <p>Sistem Dokumentasi Digital Laporan Perkhidmatan Kelanasiswa Malaysia • Politeknik Tuanku Syed Sirajuddin (PTSS)</p>
+    </footer>
+
+    <!-- Modal Perincian Laporan Aktiviti -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 modal-enter overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-indigo-500 text-white mb-1.5">
+                        Bahagian
+                    </span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug">
+                        Nama Program
+                    </h3>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Boleh Tatal) -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700 leading-relaxed">
+                
+                <!-- Grid Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-xs font-semibold uppercase text-slate-400 block">Tarikh</span>
+                        <span id="modal-date" class="font-semibold text-slate-900 mt-0.5 block">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase text-slate-400 block">Tempoh Jam Terlibat</span>
+                        <span id="modal-hours" class="font-semibold text-indigo-700 mt-0.5 block">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase text-slate-400 block">Tempat</span>
+                        <span id="modal-location" class="font-semibold text-slate-900 mt-0.5 block">-</span>
+                    </div>
+                </div>
+
+                <!-- Peranan / Tugas Khas (Jika ada) -->
+                <div id="modal-role-container" class="hidden bg-indigo-50/70 border border-indigo-100 p-4 rounded-xl">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i> Peranan / Tugas & Tanggungjawab
+                    </h4>
+                    <p id="modal-role" class="text-slate-800 font-medium"></p>
+                </div>
+
+                <!-- Objektif -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i> Objektif Program
+                    </h4>
+                    <ul id="modal-objectives" class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <!-- Objektif dimasukkan di sini -->
+                    </ul>
+                </div>
+
+                <!-- Ringkasan Program -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i> Ringkasan & Laporan Program
+                    </h4>
+                    <div id="modal-summary" class="space-y-2.5 text-slate-700 bg-white p-4 rounded-xl border border-slate-200">
+                        <!-- Ringkasan dimasukkan di sini -->
+                    </div>
+                </div>
+
+                <!-- Refleksi Diri -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i> Refleksi Diri
+                    </h4>
+                    <div id="modal-reflection" class="space-y-2.5 text-slate-700 bg-amber-50/50 p-4 rounded-xl border border-amber-200/70">
+                        <!-- Refleksi dimasukkan di sini -->
+                    </div>
+                </div>
+
+                <!-- Pengesahan Rasmi -->
+                <div class="pt-4 border-t border-slate-200">
+                    <p class="text-xs italic text-slate-500 mb-4">
+                        "Saya, Nur Fikriyah binti Zulkifli mengakui bahawa laporan ini adalah hasil kerja sendiri serta disediakan mengikut nasihat pemimpin Kelanasiswa."
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-slate-400 block mb-1">Disediakan oleh:</span>
+                            <span class="font-bold text-slate-900 block">NUR FIKRIYAH BINTI ZULKIFLI</span>
+                            <span class="text-slate-600">No. Matrik: 18DCS24F1025</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-slate-400 block mb-1">Disahkan oleh:</span>
+                            <span class="font-bold text-slate-900 block">LAILA BINTI MUSA C.A (M)</span>
+                            <span class="text-slate-600">Penolong Pesuruhjaya Daerah, Kelanasiswa Malaysia Daerah PTSS</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-lg transition cursor-pointer">
+                    Tutup Laporan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pangkalan data lengkap aktiviti daripada dokumen PDF
+        const activitiesData = [
+            // ================= BAHAGIAN A: BANTU MULA =================
+            {
+                id: "A1",
+                category: "A",
+                categoryName: "Bahagian A: Bantu Mula",
+                title: "Pengurusan Risiko dan Simulasi Bencana",
+                date: "3 Jun 2025",
+                hours: 3,
+                timeDetail: "3 Jam",
+                location: "Politeknik Port Dickson",
+                role: "Peserta (Dikendalikan oleh Jabatan Bomba dan Penyelamat Malaysia, Telok Kemang sempena MaIPRO 2025)",
+                objectives: [
+                    "Memberi pendedahan kepada peserta tentang kepentingan pengurusan risiko dan keselamatan semasa menghadapi situasi kecemasan.",
+                    "Meningkatkan pengetahuan dan kemahiran asas dalam menghadapi bencana seperti kebakaran dan kecemasan.",
+                    "Melatih peserta bertindak dengan pantas, tenang dan mengikut prosedur keselamatan ketika berlakunya bencana.",
+                    "Membina kesedaran tentang kepentingan kerjasama berpasukan dan komunikasi semasa operasi menyelamat.",
+                    "Memberi pengalaman praktikal melalui simulasi situasi bencana bagi meningkatkan tahap kesiapsiagaan peserta."
+                ],
+                summary: [
+                    "Program Pengurusan Risiko dan Simulasi Bencana telah dikendalikan oleh Jabatan Bomba dan Penyelamat Malaysia, Port Dickson sempena MaIPRO 2025. Program ini memberikan pendedahan kepada peserta mengenai langkah-langkah keselamatan, pengenalpastian risiko serta tindakan yang perlu diambil ketika berhadapan dengan situasi kecemasan dan bencana.",
+                    "Peserta diberikan penerangan tentang prosedur keselamatan dan pengurusan risiko sebelum menjalani simulasi bencana. Melalui aktiviti simulasi tersebut, peserta berpeluang memahami situasi kecemasan secara lebih realistik serta mempraktikkan tindakan yang betul, termasuk aspek komunikasi, kerjasama dan penyelarasan semasa menghadapi kecemasan."
+                ],
+                reflection: [
+                    "Melalui program ini, saya memperoleh pengetahuan dan pengalaman baharu tentang kepentingan pengurusan risiko serta persediaan menghadapi bencana. Saya menyedari bahawa tindakan yang pantas sahaja tidak mencukupi, sebaliknya setiap tindakan perlu dilakukan dengan tenang, teratur dan mengutamakan keselamatan diri serta orang lain.",
+                    "Aktiviti simulasi yang dijalankan juga menyedarkan saya tentang pentingnya ilmu pertolongan cemas, komunikasi dan kerjasama berpasukan dalam menghadapi situasi kecemasan. Secara keseluruhannya, program ini meningkatkan keyakinan dan kesedaran saya untuk menghadapi situasi kecemasan dalam aktiviti kepengakapan serta kehidupan seharian."
+                ]
+            },
+            {
+                id: "A2",
+                category: "A",
+                categoryName: "Bahagian A: Bantu Mula",
+                title: "Kursus Pertolongan Cemas",
+                date: "19 September 2026",
+                hours: 4,
+                timeDetail: "4 Jam",
+                location: "Pusat Islam, Politeknik Tuanku Syed Sirajuddin",
+                role: "Peserta (Dikendalikan oleh Angkatan Pertahanan Awam Malaysia - APM Negeri Perlis)",
+                objectives: [
+                    "Memberikan pengetahuan asas tentang teknik dan kaedah memberikan pertolongan cemas kepada mangsa yang mengalami kecederaan atau kecemasan.",
+                    "Melatih peserta melakukan tindakan awal dengan betul sebelum bantuan perubatan profesional tiba.",
+                    "Meningkatkan kemahiran peserta dalam mengendalikan kecederaan seperti luka, pendarahan, terseliuh dan patah anggota badan.",
+                    "Membina keyakinan diri untuk bertindak dengan pantas, tenang dan sistematik semasa menghadapi situasi kecemasan.",
+                    "Memupuk sikap prihatin, bertanggungjawab dan semangat membantu individu yang memerlukan bantuan."
+                ],
+                summary: [
+                    "Kursus Pertolongan Cemas telah dikendalikan oleh Angkatan Pertahanan Awam Malaysia (APM). Kursus ini bertujuan memberikan pendedahan teori dan praktikal kepada peserta berkaitan teknik asas pertolongan cemas.",
+                    "Sepanjang kursus, peserta diberikan penerangan tentang kaedah mengenal pasti kecederaan, menilai keadaan mangsa serta langkah keselamatan sebelum memberikan bantuan. Peserta turut didedahkan kepada teknik rawatan awal seperti membersihkan dan membalut luka, mengawal pendarahan serta penggunaan anduh dan balutan yang sesuai mengikut jenis kecederaan."
+                ],
+                reflection: [
+                    "Melalui kursus ini, saya memperoleh pengetahuan dan kemahiran baharu yang sangat berguna dalam kehidupan seharian, khususnya ketika berhadapan dengan situasi kecemasan. Latihan amali memberikan pengalaman untuk mempraktikkan teknik membalut luka, menggunakan anduh dan memberikan bantuan awal kepada mangsa.",
+                    "Saya juga belajar bahawa seseorang yang memberikan pertolongan cemas perlu sentiasa bertenang, peka terhadap keadaan sekeliling dan mengutamakan keselamatan diri serta mangsa."
+                ]
+            },
+
+            // ================= BAHAGIAN B: KEBAJIKAN AM (WAJIB) =================
+            {
+                id: "B1",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Gotong Royong Kuarters Institusi Pendidikan Politeknik Sultan Salahuddin Abdul Aziz Shah",
+                date: "13 Oktober 2024",
+                hours: 3,
+                timeDetail: "3 Jam",
+                location: "Kuarters Institusi Pendidikan Politeknik Sultan Salahuddin Abdul Aziz Shah (PSA)",
+                role: "Sukarelawan Kelanasiswa (45 ahli dari 8 Politeknik sempena MaIPRO 2024)",
+                objectives: [
+                    "Membersihkan Kuarters Institusi Pendidikan Politeknik Sultan Salahuddin Abdul Aziz Shah."
+                ],
+                summary: [
+                    "Seramai 45 ahli Kelanasiswa daripada 8 buah Politeknik MaIPRO 2024 yang terdiri daripada PSA, PPD, PTSS, PMM, PTSN, POLIMAS, PTSB dan PMJ telah menyertai aktiviti ini. Program ini merupakan program tahunan bagi Pengakap Politeknik Malaysia di mana tahun ini merupakan tahun ke-4 penganjuran."
+                ],
+                reflection: [
+                    "Program ini memberi pengalaman yang sangat bermakna kepada saya kerana diberi peluang bekerjasama dengan 45 ahli Kelanasiswa daripada 8 buah Politeknik, untuk membersihkan Kuarters Institusi Pendidikan Politeknik Sultan Salahuddin Abdul Aziz Shah yang menjadi tuan rumah program MaIPRO 2024."
+                ]
+            },
+            {
+                id: "B2",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Jambori Pengakap Peringkat Kebangsaan 2024",
+                date: "21-27 Disember 2024",
+                hours: 70,
+                timeDetail: "70 Jam (7 Hari)",
+                location: "Kem Bina Semangat, Kuala Kubu Bharu, Selangor",
+                role: "Ahli Jawatankuasa (AJK) Keselamatan dan Trafik",
+                objectives: [
+                    "Menghimpunkan peserta dari pelbagai negeri dan negara dalam satu platform bagi mengeratkan hubungan serta memupuk semangat perpaduan.",
+                    "Membentuk sahsiah diri, disiplin, serta semangat kerjasama dalam kalangan peserta melalui pelbagai aktiviti yang dijalankan.",
+                    "Memberi pendedahan kepada peserta tentang pengalaman menyertai program berskala besar di peringkat antarabangsa."
+                ],
+                summary: [
+                    "Program Jamboree Malaysia 2024 merupakan sebuah program yang berlangsung selama tujuh hari dan melibatkan penyertaan pelajar sekolah dari seluruh negeri di Malaysia serta beberapa buah negara luar.",
+                    "Sepanjang program berlangsung, pelbagai aktiviti telah dijalankan yang menekankan aspek kerjasama, disiplin, dan interaksi antara peserta. Program ini melibatkan pengurusan yang sistematik termasuk aspek keselamatan dan kawalan trafik bagi memastikan kelancaran sepanjang tempoh pelaksanaannya."
+                ],
+                reflection: [
+                    "Sepanjang penglibatan saya dalam program ini, saya telah bertugas sebagai Ahli Jawatankuasa (AJK) keselamatan dan trafik dengan memastikan keselamatan peserta serta mengawal pergerakan trafik mengikut jadual shift yang ditetapkan. Melalui pengalaman ini, saya dapat meningkatkan kemahiran kerjasama, komunikasi, serta disiplin diri."
+                ]
+            },
+            {
+                id: "B3",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Kursus 3K Sesi 2: 2024/2025",
+                date: "11-13 April 2025",
+                hours: 20,
+                timeDetail: "20 Jam (Jumaat - Ahad)",
+                location: "Pusat Islam PTSS",
+                role: "AJK Pengurusan Makan dan Minum Peserta",
+                objectives: [
+                    "Membantu memastikan pengurusan Kursus 3K Sesi 2: 2024/2025 berjalan dengan lancar dan teratur.",
+                    "Menguruskan keperluan makan dan minum peserta sepanjang tempoh kursus berlangsung.",
+                    "Memastikan kebajikan peserta terjaga melalui penyediaan makanan yang mencukupi, teratur dan mengikut jadual.",
+                    "Memupuk kemahiran pengurusan, kerjasama dan tanggungjawab dalam kalangan urusetia program."
+                ],
+                summary: [
+                    "Program Urusetia Kursus 3K Sesi 2: 2024/2025 melibatkan penglibatan sebagai ahli jawatankuasa pengurusan program, khususnya dalam Jawatankuasa Pengurusan Makan dan Minum Peserta.",
+                    "Tugasan utama yang dilaksanakan adalah membuat persediaan berkaitan keperluan makanan peserta seperti menyusun jadual hidangan, memastikan jumlah makanan mencukupi serta menyelaras penyediaan dan pengagihan makanan mengikut masa yang ditetapkan."
+                ],
+                reflection: [
+                    "Penglibatan sebagai urusetia memberikan pengalaman yang sangat berguna dalam aspek pengurusan program dan kerja berpasukan. Saya dapat memahami kepentingan perancangan awal, ketepatan masa dan koordinasi yang baik bagi memastikan keperluan peserta sentiasa dipenuhi."
+                ]
+            },
+            {
+                id: "B4",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Gotong Royong Masjid Al-Imran, Pauh Putra",
+                date: "19 April 2025",
+                hours: 3,
+                timeDetail: "2.00 ptg - 5.00 ptg (3 Jam)",
+                location: "Masjid Al-Imran, Pauh Putra",
+                role: "Sukarelawan Pembersihan Komuniti",
+                objectives: [
+                    "Memupuk semangat kerjasama dan perpaduan dalam kalangan peserta melalui aktiviti gotong-royong.",
+                    "Mewujudkan persekitaran Masjid Al-Imran yang bersih, kemas dan selesa untuk kegunaan para jemaah.",
+                    "Menanam sikap tanggungjawab serta keprihatinan terhadap kebersihan dan kemudahan awam.",
+                    "Mengeratkan hubungan silaturahim antara peserta, pihak pengurusan masjid dan komuniti setempat."
+                ],
+                summary: [
+                    "Aktiviti dimulakan dengan taklimat keselamatan serta pembahagian tugasan kepada beberapa kumpulan. Peserta menjalankan pelbagai aktiviti seperti membersihkan ruang solat, kawasan beranda, tandas, tempat wuduk, kawasan parkir serta persekitaran masjid.",
+                    "Selain itu, kerja-kerja mengutip sampah, menyapu daun kering, mencuci tingkap dan menyusun semula peralatan turut dilaksanakan bagi memastikan kawasan masjid berada dalam keadaan bersih dan kondusif."
+                ],
+                reflection: [
+                    "Melalui program ini, saya dapat mempelajari nilai kerjasama, disiplin dan tanggungjawab dalam melaksanakan tugasan secara berkumpulan. Saya juga menyedari bahawa menjaga kebersihan rumah ibadah merupakan tanggungjawab bersama."
+                ]
+            },
+            {
+                id: "B5",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Penyambut Tetamu Program iProPEx 2025",
+                date: "30 April 2025",
+                hours: 2,
+                timeDetail: "2.00 ptg - 4.00 ptg (2 Jam)",
+                location: "Politeknik Tuanku Syed Sirajuddin",
+                role: "Urusetia Penyambut Tetamu",
+                objectives: [
+                    "Mempromosikan budaya inovasi dalam kalangan pelajar, pensyarah, dan penyelidik.",
+                    "Menggalakkan komersialisasi produk serta perkongsian kepakaran antara institusi pendidikan dari pelbagai negara."
+                ],
+                summary: [
+                    "Program iProPEx (Innovation, Project, and Exhibition) merupakan acara pameran dan pertandingan inovasi tahunan berskala antarabangsa anjuran PTSS yang turut melibatkan penyertaan dari Indonesia, Thailand, dan Malaysia.",
+                    "Sepanjang program ini, saya telah bertugas sebagai penyambut tetamu dengan menyambut dan membantu peserta serta pengunjung yang hadir."
+                ],
+                reflection: [
+                    "Melalui pengalaman ini, saya dapat meningkatkan kemahiran komunikasi, keyakinan diri, serta cara berinteraksi dengan pelbagai lapisan masyarakat termasuk peserta antarabangsa."
+                ]
+            },
+            {
+                id: "B6",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Membantu Persiapan MaIPRO 2025",
+                date: "20 Mei 2025",
+                hours: 7,
+                timeDetail: "8.00 pg - 5.00 ptg (7 Jam)",
+                location: "Bilik Mesyuarat JTMK, PTSS",
+                role: "Sukarelawan Logistik, Prop, Diorama & Penyediaan Makanan",
+                objectives: [
+                    "Membantu jawatankuasa penganjur membuat persiapan awal bagi memastikan kelancaran program MaIPRO 2025.",
+                    "Menyediakan prop, diorama dan keperluan logistik mengikut perancangan program.",
+                    "Membantu penyediaan makanan peserta bagi memastikan kebajikan peserta terjamin sepanjang perkhemahan.",
+                    "Memupuk semangat kerjasama, kepimpinan dan tanggungjawab dalam kalangan sukarelawan."
+                ],
+                summary: [
+                    "Persiapan dijalankan beberapa hari sebelum program MaIPRO 2025 bermula. Tugasan utama termasuk penyediaan prop, membina dan menghias diorama mengikut tema perkhemahan, serta membantu penyediaan makanan peserta dan menjaga kebersihan kawasan dapur."
+                ],
+                reflection: [
+                    "Saya mempelajari bahawa kejayaan sesuatu program bukan sahaja bergantung kepada pelaksanaan semasa program berlangsung, malah turut dipengaruhi oleh persediaan rapi yang dilakukan sebelum program bermula."
+                ]
+            },
+            {
+                id: "B7",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Membantu Kenduri Majlis Apresiasi KSM PTSS",
+                date: "5 Julai 2025",
+                hours: 2,
+                timeDetail: "5.00 ptg - 7.00 ptg (2 Jam)",
+                location: "Pauh Inn",
+                role: "Sukarelawan Pengurusan Jamuan & Persiapan Tempat",
+                objectives: [
+                    "Membantu jawatankuasa pelaksana dalam memastikan kelancaran Majlis Apresiasi KSM PTSS.",
+                    "Memberikan sokongan dalam penyediaan makanan, penyusunan tempat dan pengurusan jamuan.",
+                    "Memupuk semangat kerjasama, tanggungjawab dan kesukarelawanan dalam kalangan peserta.",
+                    "Mengeratkan hubungan silaturahim antara warga KSM PTSS melalui penglibatan aktif dalam menjayakan majlis."
+                ],
+                summary: [
+                    "Sebelum majlis bermula, peserta membantu menyediakan kawasan jamuan, menyusun meja dan kerusi serta menyediakan peralatan makan. Semasa majlis, peserta menghidangkan makanan kepada tetamu, dan selepas majlis selesai, mengemas serta membersihkan kawasan majlis."
+                ],
+                reflection: [
+                    "Saya dapat meningkatkan kemahiran bekerja secara berpasukan, mengurus masa serta berkomunikasi dengan lebih berkesan di samping belajar untuk lebih peka terhadap keperluan tetamu dan kebersihan."
+                ]
+            },
+            {
+                id: "B8",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Khidmat Masyarakat Di SK Jejawi",
+                date: "15-16 Ogos 2025",
+                hours: 9,
+                timeDetail: "9 Jam (2 Hari)",
+                location: "SK Jejawi, Perlis",
+                role: "Fasilitator Kepengakapan (Ikatan & Simpulan, Malam Kebudayaan, Pertandingan Memasak)",
+                objectives: [
+                    "Berkongsi ilmu dan kemahiran asas kepengakapan kepada para peserta melalui aktiviti ikatan dan simpulan.",
+                    "Membimbing peserta dalam aktiviti malam kebudayaan bagi meningkatkan keyakinan diri, kreativiti dan semangat berpasukan.",
+                    "Memberi tunjuk ajar kepada peserta dalam pertandingan memasak dengan menekankan aspek kerjasama, kreativiti dan keselamatan.",
+                    "Memupuk semangat kesukarelawanan, kepimpinan dan khidmat kepada masyarakat melalui penglibatan aktif bersama komuniti sekolah."
+                ],
+                summary: [
+                    "Program Khidmat Masyarakat di SK Jejawi telah dijalankan selama dua hari melibatkan slot membimbing ikatan dan simpulan (3.00 ptg - 6.00 ptg), membimbing malam kebudayaan (7.00 mlm - 11.00 mlm), dan membimbing pertandingan memasak (8.00 pg - 11.00 pg)."
+                ],
+                reflection: [
+                    "Program ini memberikan pengalaman yang amat bermakna kepada saya sebagai seorang fasilitator dalam meningkatkan kemahiran komunikasi, penyampaian ilmu kepada murid sekolah, pengurusan masa serta memastikan aspek keselamatan sentiasa dipatuhi."
+                ]
+            },
+            {
+                id: "B9",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Program Creative Xperience Festival (CXF 2025)",
+                date: "11-13 September 2025",
+                hours: 6,
+                timeDetail: "6 Jam",
+                location: "Dewan Harumanis PTSS",
+                role: "AJK Makan dan Minum",
+                objectives: [
+                    "Membantu memastikan kelancaran pengurusan program Creative Xperience Festival (CXF 2025).",
+                    "Menguruskan keperluan makanan dan minuman peserta sepanjang program berlangsung.",
+                    "Memastikan pengagihan makanan dan minuman kepada peserta dilaksanakan dengan teratur dan mengikut jadual.",
+                    "Memupuk semangat kerjasama, tanggungjawab dan kemahiran pengurusan dalam kalangan ahli jawatankuasa."
+                ],
+                summary: [
+                    "Saya telah terlibat sebagai ahli Jawatankuasa Makan dan Minum yang bertanggungjawab membantu menguruskan persediaan makanan, menyusun mengikut jumlah peserta, mengagihkan hidangan mengikut masa ditetapkan serta menjaga kebersihan kawasan pengagihan."
+                ],
+                reflection: [
+                    "Saya menyedari bahawa peranan setiap ahli jawatankuasa, walaupun dalam tugasan sokongan, amat penting dalam memastikan kejayaan keseluruhan sesebuah program."
+                ]
+            },
+            {
+                id: "B10",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "JOTA JOTI Kebangsaan 2025",
+                date: "15 September 2025",
+                hours: 5,
+                timeDetail: "5 Jam",
+                location: "Design di komputer peribadi",
+                role: "AJK Penyediaan Buku Program",
+                objectives: [
+                    "Membantu memastikan penyediaan bahan dokumentasi program JOTA JOTI Kebangsaan 2025 berjalan dengan lancar.",
+                    "Menyediakan buku program yang lengkap sebagai rujukan kepada peserta, urusetia dan pihak berkaitan.",
+                    "Meningkatkan kemahiran pengurusan maklumat, penyelarasan bahan dan kerja berpasukan dalam penyediaan dokumen program.",
+                    "Memupuk sikap tanggungjawab, ketelitian dan komitmen dalam melaksanakan tugasan jawatankuasa."
+                ],
+                summary: [
+                    "Saya telah terlibat sebagai ahli Jawatankuasa Penyediaan Buku Program yang bertanggungjawab mengumpulkan maklumat program, menyusun atur kandungan grafik buku program, jadual aktiviti, serta senarai urusetia."
+                ],
+                reflection: [
+                    "Saya mempelajari kepentingan ketelitian dalam mengurus maklumat supaya setiap kandungan yang disediakan adalah tepat dan teratur, serta meningkatkan kemahiran menggunakan perisian reka bentuk dokumen."
+                ]
+            },
+            {
+                id: "B11",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Teambuilding KSM 2025",
+                date: "11 Oktober 2025",
+                hours: 3,
+                timeDetail: "3 Jam",
+                location: "Sekitar PTSS",
+                role: "AJK Aktiviti (Brisk Walk & Sukaneka)",
+                objectives: [
+                    "Meningkatkan hubungan kerjasama dan semangat berpasukan dalam kalangan peserta KSM.",
+                    "Memupuk gaya hidup sihat melalui aktiviti fizikal seperti brisk walk.",
+                    "Mengeratkan hubungan silaturahim antara peserta melalui aktiviti santai dan interaktif.",
+                    "Meningkatkan kemahiran komunikasi, kepimpinan dan kerjasama melalui aktiviti berkumpulan."
+                ],
+                summary: [
+                    "Sebagai ahli Jawatankuasa Aktiviti, saya bertanggungjawab membantu merancang, menyelaras dan memastikan perjalanan aktiviti brisk walk dan sukaneka berjalan dengan lancar, menyediakan peralatan permainan serta memastikan keselamatan peserta."
+                ],
+                reflection: [
+                    "Penglibatan ini membantu meningkatkan kemahiran mengurus peserta, menyelesaikan masalah secara pantas serta memupuk nilai kepimpinan dan semangat berpasukan."
+                ]
+            },
+            {
+                id: "B12",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Majlis Penganugerahan BPA KSM 2025",
+                date: "1-2 November 2025",
+                hours: 12,
+                timeDetail: "1 Nov (8.00-11.00 mlm) & 2 Nov (7.00 pg-6.00 ptg) • 12 Jam",
+                location: "Universiti Utara Malaysia (UUM)",
+                role: "AJK Persediaan Majlis & Pengurusan Pentas",
+                objectives: [
+                    "Membantu memastikan persediaan dan pelaksanaan Majlis Penganugerahan dan BPA KSM 2025 berjalan dengan lancar.",
+                    "Menguruskan persediaan tempat majlis agar berada dalam keadaan kemas, teratur dan sesuai untuk kegunaan tetamu serta peserta.",
+                    "Membantu urusan perjalanan majlis khususnya melibatkan pengurusan di pentas sepanjang acara berlangsung.",
+                    "Memupuk nilai tanggungjawab, kerjasama dan kemahiran pengurusan acara dalam kalangan urusetia."
+                ],
+                summary: [
+                    "Sebelum majlis bermula, tugasan melibatkan penyusunan susun atur ruang acara dan kerusi tetamu. Semasa majlis berlangsung, saya membantu menguruskan perjalanan acara di atas pentas termasuk susunan penerima anugerah mengikut atur cara."
+                ],
+                reflection: [
+                    "Saya mempelajari kepentingan ketelitian dalam memastikan setiap perkara kecil diberi perhatian kerana ia memberi kesan kepada kelancaran keseluruhan majlis rasmi."
+                ]
+            },
+            {
+                id: "B13",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Kursus 3K Sesi 1: 2025/2026",
+                date: "3-5 April 2026",
+                hours: 24,
+                timeDetail: "24 Jam",
+                location: "Pusat Islam PTSS",
+                role: "AJK Pendaftaran dan Kebajikan Peserta",
+                objectives: [
+                    "Membantu memastikan pengurusan Kursus 3K berjalan dengan lancar dan teratur.",
+                    "Menguruskan proses pendaftaran peserta bagi memastikan rekod kehadiran dan maklumat peserta dapat diselenggara dengan baik.",
+                    "Memastikan kebajikan peserta terjaga sepanjang tempoh kursus berlangsung.",
+                    "Meningkatkan kemahiran pengurusan, komunikasi dan kerja berpasukan dalam kalangan urusetia program."
+                ],
+                summary: [
+                    "Tugasan pendaftaran melibatkan persediaan kaunter, menyemak maklumat dan merekod kehadiran peserta secara sistematik. Dalam aspek kebajikan, saya memantau keperluan asas dan keselesaan peserta sepanjang kursus."
+                ],
+                reflection: [
+                    "Saya menyedari bahawa aspek kebajikan peserta merupakan elemen penting kerana ia mempengaruhi keselesaan dan keberkesanan pelaksanaan sesuatu program."
+                ]
+            },
+            {
+                id: "B14",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Perkhemahan Pengakap UUM",
+                date: "11 Jun 2026",
+                hours: 4,
+                timeDetail: "4 Jam",
+                location: "Dewan Felda Chuping, Perlis",
+                role: "Urusetia Aktiviti Burung Hantu",
+                objectives: [
+                    "Membantu memastikan pelaksanaan aktiviti perkhemahan Pengakap UUM berjalan dengan lancar dan teratur.",
+                    "Mengurus dan menyelaras aktiviti Burung Hantu sebagai salah satu aktiviti pembinaan kemahiran dan ketahanan diri peserta.",
+                    "Meningkatkan kemahiran pengurusan aktiviti, komunikasi dan kerjasama dalam kalangan urusetia.",
+                    "Memupuk nilai kepimpinan, disiplin dan semangat berpasukan melalui penglibatan dalam program kepengakapan."
+                ],
+                summary: [
+                    "Aktiviti Burung Hantu dijalankan pada waktu malam bagi menguji keberanian dan ketahanan mental peserta. Sebagai urusetia, saya membantu menyediakan laluan aktiviti, memberi arahan serta memantau keselamatan pergerakan peserta."
+                ],
+                reflection: [
+                    "Saya mempelajari bahawa aspek keselamatan, kawalan peserta dan koordinasi antara urusetia merupakan elemen terpenting dalam menjayakan aktiviti luar pada waktu malam."
+                ]
+            },
+            {
+                id: "B15",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Seminar MRSM Beseri",
+                date: "6-8 Ogos 2026",
+                hours: 30,
+                timeDetail: "30 Jam",
+                location: "Kem PLKN Sintok",
+                role: "Fasilitator Pelajar & AJK Dokumentasi (Laporan dan Video)",
+                objectives: [
+                    "Memberikan bimbingan dan sokongan kepada pelajar Tingkatan 1 sepanjang pelaksanaan program seminar.",
+                    "Membantu mewujudkan suasana pembelajaran yang aktif, interaktif dan menyeronokkan melalui aktiviti yang dijalankan.",
+                    "Memupuk keyakinan diri, kemahiran komunikasi dan semangat kerjasama dalam kalangan pelajar.",
+                    "Memastikan perjalanan aktiviti seminar dapat dilaksanakan dengan teratur melalui peranan fasilitator.",
+                    "Mendokumentasikan perjalanan program melalui penyediaan laporan dan bahan video sebagai rekod serta rujukan program."
+                ],
+                summary: [
+                    "Selain tugas membimbing pelajar Tingkatan 1 sebagai fasilitator, skop tugasan turut melibatkan pengumpulan maklumat, gambar dan rakaman video sepanjang program bagi menghasilkan laporan serta bahan video rasmi program."
+                ],
+                reflection: [
+                    "Program ini memberikan pengalaman dalam menggabungkan kemahiran fasilitasi dan dokumentasi dalam satu aktiviti secara serentak."
+                ]
+            },
+            {
+                id: "B16",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Kursus 3K Sesi 2: 2025/2026 (Kursus Kemahiran Kelana)",
+                date: "18-20 September 2026",
+                hours: 24,
+                timeDetail: "24 Jam (60 Peserta)",
+                location: "Pusat Islam, Politeknik Tuanku Syed Sirajuddin",
+                role: "1. JK Fotografi • 2. Juri Model Projek Perintis • 3. JK Slot Pertolongan Cemas",
+                objectives: [
+                    "Memastikan setiap aktiviti dan perjalanan program didokumentasikan melalui rakaman fotografi sebagai bahan bukti dan rujukan.",
+                    "Menilai hasil projek perintis peserta secara adil dan sistematik berdasarkan kriteria yang telah ditetapkan.",
+                    "Memberikan pendedahan dan pengetahuan asas berkaitan pertolongan cemas kepada peserta.",
+                    "Memupuk sikap bertanggungjawab, kerjasama dan disiplin dalam melaksanakan tugasan sepanjang program."
+                ],
+                summary: [
+                    "Saya menggalas tiga tanggungjawab utama: merakam gambar aktiviti sebagai JK Fotografi, menilai binaan projek perintis peserta secara objektif sebagai Juri, serta membantu pengendalian slot asas pertolongan cemas."
+                ],
+                reflection: [
+                    "Pengalaman sebagai juri Model Projek Perintis mengajar saya untuk membuat penilaian secara adil, teliti dan objektif berdasarkan kriteria yang ditetapkan."
+                ]
+            },
+            {
+                id: "B17",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Program Belajar Sarjana",
+                date: "22-24 September 2026",
+                hours: 20,
+                timeDetail: "20 Jam",
+                location: "Kem PLKN Sintok",
+                role: "Urusetia & Fasilitator Akademik Tingkatan 3",
+                objectives: [
+                    "Membantu meningkatkan pencapaian akademik dan keberhasilan pelajar Tingkatan 3 melalui pelaksanaan program pembelajaran yang berkesan.",
+                    "Membina hubungan dan komunikasi yang baik dengan pelajar bagi menggalakkan penglibatan aktif sepanjang program.",
+                    "Memastikan aktiviti yang dirancang dilaksanakan dengan lancar dan mencapai matlamat program yang ditetapkan."
+                ],
+                summary: [
+                    "Program ini dilaksanakan bagi membantu meningkatkan keberhasilan pelajar Tingkatan 3 dalam pembelajaran melalui interaksi aktif, bimbingan dan pemantauan sepanjang modul berlangsung."
+                ],
+                reflection: [
+                    "Interaksi secara langsung dengan pelajar membantu membina komunikasi yang baik serta memahami keperluan dan tahap penguasaan pembelajaran mereka."
+                ]
+            },
+            {
+                id: "B18",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Program MRSM Lenggong",
+                date: "8-10 September 2026",
+                hours: 20,
+                timeDetail: "20 Jam",
+                location: "MRSM Lenggong, Perak",
+                role: "Urusetia & Videografer Program",
+                objectives: [
+                    "Merakam dan mendokumentasikan aktiviti sepanjang program dalam bentuk video sebagai bahan rekod dan kenangan.",
+                    "Menghasilkan video yang menarik dan bermakna bagi menggambarkan penglibatan serta pengalaman pelajar sepanjang program.",
+                    "Membantu memastikan kelancaran pelaksanaan aktiviti melalui pemantauan dan kerjasama dengan pihak urus setia."
+                ],
+                summary: [
+                    "Saya berperanan sebagai videografer sepanjang program berlangsung dengan merakam pelbagai aktiviti dan momen pelajar, di samping bekerjasama dengan pihak urus setia agar kelancaran program terpelihara."
+                ],
+                reflection: [
+                    "Saya dapat mengasah kemahiran merakam video, memilih momen yang sesuai dan mendokumentasikan aktiviti secara sistematik sebagai bahan rujukan penganjur."
+                ]
+            },
+            {
+                id: "B19",
+                category: "B",
+                categoryName: "Bahagian B: Kebajikan Am (Wajib)",
+                title: "Urusetia Program Motivasi Kolej Tunku Kurshiah",
+                date: "20-22 Oktober 2026",
+                hours: 20,
+                timeDetail: "20 Jam",
+                location: "Kolej Tunku Kurshiah, Negeri Sembilan",
+                role: "Urusetia & Videografer Program",
+                objectives: [
+                    "Merakam dan mendokumentasikan aktiviti sepanjang program dalam bentuk video sebagai bahan rekod dan kenangan.",
+                    "Menghasilkan video yang menarik dan bermakna bagi menggambarkan penglibatan serta pengalaman pelajar sepanjang program.",
+                    "Membantu memastikan kelancaran pelaksanaan aktiviti melalui pemantauan dan kerjasama dengan pihak urus setia."
+                ],
+                summary: [
+                    "Bertugas sebagai videografer program bagi merakam perjalanan aktiviti motivasi pelajar di Kolej Tunku Kurshiah serta membantu urusetia memantau kelancaran sesi."
+                ],
+                reflection: [
+                    "Pengalaman ini meningkatkan keyakinan saya dalam melaksanakan tugasan dokumentasi visual secara profesional serta memupuk ketelitian dan pengurusan masa yang cekap."
+                ]
+            },
+
+            // ================= BAHAGIAN C: PEMELIHARAAN ALAM SEKITAR =================
+            {
+                id: "C1",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Gotong Royong Sungai Bukit Jernih",
+                date: "19 April 2025",
+                hours: 3,
+                timeDetail: "9.00 pg - 12.00 tgh (3 Jam)",
+                location: "Kawasan Geotapak Sungai Bukit Jernih, Perlis",
+                role: "Sukarelawan Pembersihan Geotapak",
+                objectives: [
+                    "Memelihara kebersihan dan kelestarian alam sekitar di kawasan sungai yang merupakan geotapak.",
+                    "Meningkatkan kesedaran masyarakat tentang kepentingan menjaga kebersihan sungai.",
+                    "Memupuk sikap bertanggungjawab terhadap alam sekitar dalam kalangan peserta."
+                ],
+                summary: [
+                    "Program gotong-royong ini dijalankan di kawasan sungai geotapak dengan aktiviti utama mengutip sampah serta memastikan persekitaran semula jadi berada dalam keadaan bersih dan terpelihara."
+                ],
+                reflection: [
+                    "Saya lebih memahami kepentingan menjaga kawasan geotapak serta meningkatkan kesedaran tentang tanggungjawab bersama terhadap kelestarian alam sekitar."
+                ]
+            },
+            {
+                id: "C2",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Lawatan Pemantauan Kebersihan & Kutipan Susulan Sungai Bukit Jernih (Fasa 1)",
+                date: "17 Mei 2025",
+                hours: 2,
+                timeDetail: "2 Jam",
+                location: "Kawasan Rekreasi Sungai Bukit Jernih, Perlis",
+                role: "Sukarelawan Pemantauan Berkala (Fasa 1)",
+                objectives: [
+                    "Memantau tahap kebersihan kawasan tumpuan mandi-manda sebulan selepas aktiviti gotong-royong pertama dijalankan.",
+                    "Mengutip sisa buangan baharu yang ditinggalkan oleh pengunjung di sepanjang gigi air dan kawasan rehat.",
+                    "Mengenal pasti lokasi 'hotspot' pembuangan sampah bagi tujuan pemantauan berkala."
+                ],
+                summary: [
+                    "Pemerhatian dibuat di sepanjang aliran sungai sebulan selepas pembersihan awal. Kutipan sampah susulan seperti botol plastik dan bekas polisterin dilaksanakan di tebing sungai dan dibawa keluar ke tong sampah utama."
+                ],
+                reflection: [
+                    "Aktiviti ini melatih saya untuk lebih teliti dalam memerhatikan keadaan persekitaran semula jadi serta memupuk disiplin diri untuk konsisten menjaga kawasan yang telah dibersihkan."
+                ]
+            },
+            {
+                id: "C3",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Rondaan Dan Pemantauan Kebersihan Sungai Bukit Jernih (Fasa 2)",
+                date: "14 Jun 2025",
+                hours: 2,
+                timeDetail: "2 Jam",
+                location: "Kawasan Rekreasi Sungai Bukit Jernih, Perlis",
+                role: "Sukarelawan Pemantauan Berkala (Fasa 2)",
+                objectives: [
+                    "Memeriksa aliran air sungai bagi memastikan tiada halangan sisa pejal atau sampah terperangkap di celah batu dan ranting.",
+                    "Melaksanakan kutipan sampah ringan di laluan pejalan kaki dan kawasan rehat pengunjung.",
+                    "Merekodkan keadaan fizikal kejernihan air sungai dan tahap kebersihan tapak secara visual."
+                ],
+                summary: [
+                    "Rondaan diteruskan dengan memeriksa kawasan hulu dan celah-celah batu sungai yang kerap memerangkap sampah hanyut. Sisa plastik dan botol yang tersangkut dialihkan serta keadaan kejernihan air sungai direkodkan."
+                ],
+                reflection: [
+                    "Mengutip sampah yang terperangkap di celah-celah aliran air memberi kepuasan tersendiri kerana ia memastikan laluan air kekal lancar dan tidak tercemar."
+                ]
+            },
+            {
+                id: "C4",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Pemantauan Akhir & Pembersihan Penutup Kempen 3 Bulan Sungai Bukit Jernih",
+                date: "19 Julai 2025",
+                hours: 2,
+                timeDetail: "2 Jam",
+                location: "Kawasan Rekreasi Sungai Bukit Jernih, Perlis",
+                role: "Sukarelawan Pemantauan Akhir & Dokumentasi",
+                objectives: [
+                    "Melakukan pemeriksaan menyeluruh di keseluruhan tapak bagi menilai tahap kebersihan selepas 3 bulan pemantauan.",
+                    "Melaksanakan kutipan sampah pembersihan akhir di sekitar kawasan sungai dan tempat letak kenderaan.",
+                    "Melengkapkan rekod catatan pemantauan berkala bagi skim Pemelihara Alam Sekitar Pengakap Kelana."
+                ],
+                summary: [
+                    "Rondaan menyeluruh dilakukan dari tempat letak kenderaan hingga ke tebing sungai utama bagi melengkapkan tempoh 3 bulan kempen. Kawasan tapak didapati jauh lebih terkawal dan bersih berbanding sebelum inisiatif dimulakan."
+                ],
+                reflection: [
+                    "Melengkapkan tempoh pemantauan selama 3 bulan ini mengukuhkan disiplin diri saya dan membuktikan bahawa tindakan kecil yang dilakukan secara berkala memberi impak langsung kepada kebersihan sungai."
+                ]
+            },
+            {
+                id: "C5",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Membersih Persekitaran Pantai Teluk Kemang, Port Dickson",
+                date: "5 Jun 2025",
+                hours: 2,
+                timeDetail: "10.00 pg - 12.00 tgh (2 Jam)",
+                location: "Pantai Teluk Kemang, Port Dickson, Negeri Sembilan",
+                role: "Sukarelawan Pembersihan Pantai & Pengasingan Sisa",
+                objectives: [
+                    "Memupuk kesedaran tentang kepentingan menjaga kebersihan dan kelestarian alam sekitar, khususnya kawasan pantai.",
+                    "Menggalakkan penglibatan peserta dalam aktiviti khidmat masyarakat melalui amalan gotong-royong.",
+                    "Mendidik peserta mengenai tanggungjawab bersama dalam memelihara ekosistem pantai daripada pencemaran.",
+                    "Memupuk semangat kerjasama, disiplin dan kesukarelawanan dalam kalangan peserta."
+                ],
+                summary: [
+                    "Peserta mengutip pelbagai jenis sampah seperti botol plastik, tin minuman, kaca dan puntung rokok di pesisir pantai serta mengasingkannya mengikut kategori kitar semula di samping memberi kesedaran kepada pengunjung."
+                ],
+                reflection: [
+                    "Aktiviti membersihkan pantai membuka mata saya terhadap kesan negatif pencemaran plastik yang boleh menjejaskan ekosistem marin."
+                ]
+            },
+            {
+                id: "C6",
+                category: "C",
+                categoryName: "Bahagian C: Pemeliharaan Alam Sekitar",
+                title: "Sukarelawan Perlis Mountain Day",
+                date: "13 Disember 2025",
+                hours: 8,
+                timeDetail: "8 Jam (Sempena Sambutan Hari Gunung Peringkat Negeri Perlis)",
+                location: "Wang Gunung, Kaki Bukit / Kompleks Ekopelancongan Sg. Batu Pahat, Perlis",
+                role: "Sukarelawan Pembersihan Denai Trekking",
+                objectives: [
+                    "Meningkatkan kesedaran dan tanggungjawab peserta terhadap kebersihan serta kelestarian alam sekitar.",
+                    "Memastikan laluan trekking ke Wang Gunung berada dalam keadaan lebih bersih, selamat dan sesuai digunakan oleh pendaki.",
+                    "Memupuk semangat kesukarelawanan, kerjasama dan kerja berpasukan dalam kalangan peserta.",
+                    "Memberi pengalaman kepada peserta untuk terlibat secara langsung dalam aktiviti pemeliharaan kawasan rekreasi semula jadi."
+                ],
+                summary: [
+                    "Sukarelawan melaksanakan kerja pembersihan di sepanjang laluan trekking ke Wang Gunung termasuk mengutip sampah dan mengalihkan halangan ranting yang boleh mengganggu pergerakan pendaki."
+                ],
+                reflection: [
+                    "Walaupun aktiviti mendaki sambil membersihkan denai memerlukan ketahanan fizikal yang tinggi, saya berasa puas kerana dapat menyumbang menjadikan laluan trekking lebih selamat dan bersih."
+                ]
+            },
+
+            // ================= BAHAGIAN D: KEBAJIKAN =================
+            {
+                id: "D1",
+                category: "D",
+                categoryName: "Bahagian D: Kebajikan",
+                title: "Sukarelawan Banjir 2025",
+                date: "29 November 2025",
+                hours: 8,
+                timeDetail: "8 Jam",
+                location: "Sekitar Bandar Kangar, Perlis",
+                role: "Sukarelawan Misi Pemulihan Pasca Banjir",
+                objectives: [
+                    "Membantu mangsa banjir yang terjejas melalui aktiviti pembersihan dan pemulihan kawasan kediaman.",
+                    "Meringankan beban kakitangan PTSS yang terkesan akibat bencana banjir.",
+                    "Memupuk semangat kesukarelawanan, kerjasama dan keprihatinan terhadap komuniti.",
+                    "Mengeratkan hubungan kerjasama antara PTSS, pelajar Universiti Muhammadiyah Malaysia dan warga SMK Syed Sirajuddin."
+                ],
+                summary: [
+                    "Program ini melibatkan kerjasama antara warga PTSS, pelajar Universiti Muhammadiyah Malaysia serta pelajar SMK Syed Sirajuddin dalam membersihkan rumah kakitangan PTSS yang terkesan akibat banjir dengan mengeluarkan barangan rosak serta mencuci lumpur."
+                ],
+                reflection: [
+                    "Aktiviti ini membuka kesedaran saya tentang pentingnya sikap prihatin, empati dan semangat membantu sesama masyarakat ketika menghadapi musibah bencana alam."
+                ]
+            },
+            {
+                id: "D2",
+                category: "D",
+                categoryName: "Bahagian D: Kebajikan",
+                title: "Urusetia Sumbangan Bantuan Persekolahan",
+                date: "9 Januari 2026",
+                hours: 4,
+                timeDetail: "4 Jam",
+                location: "IPD Kangar, Perlis",
+                role: "Urusetia Pengurusan & Pengagihan Bantuan B40",
+                objectives: [
+                    "Membantu menyediakan dan menguruskan pemberian sumbangan bantuan persekolahan kepada keluarga yang memerlukan.",
+                    "Meringankan beban kewangan keluarga golongan B40 dalam menyediakan keperluan persekolahan anak-anak.",
+                    "Memberi sokongan dan keprihatinan kepada keluarga anggota polis di negeri Perlis yang memerlukan bantuan.",
+                    "Memupuk nilai kemasyarakatan, kesukarelawanan dan tanggungjawab sosial dalam kalangan urusetia."
+                ],
+                summary: [
+                    "Inisiatif kebajikan bagi membantu keluarga anggota polis Perlis golongan B40. Sebagai ahli urusetia, saya membantu menyusun barangan bantuan mengikut kategori, menyemak senarai penerima serta melancarkan majlis penyerahan."
+                ],
+                reflection: [
+                    "Saya mempelajari bahawa setiap bantuan yang diberikan, walaupun kecil, mampu memberikan impak positif dan meringankan beban persiapan persekolahan keluarga yang memerlukan."
+                ]
+            },
+            {
+                id: "D3",
+                category: "D",
+                categoryName: "Bahagian D: Kebajikan",
+                title: "Urusetia Bubur Lambuk",
+                date: "28 Februari 2026",
+                hours: 14,
+                timeDetail: "14 Jam (Anjuran PKPIM)",
+                location: "Sekitar Bandar Kangar, Perlis",
+                role: "Urusetia Penyediaan, Memasak & Pengagihan Komuniti",
+                objectives: [
+                    "Memupuk semangat kesukarelawanan dan keprihatinan terhadap masyarakat melalui aktiviti kebajikan.",
+                    "Menggalakkan kerjasama dalam kalangan peserta melalui aktiviti penyediaan dan pengagihan makanan kepada komuniti.",
+                    "Mengeratkan hubungan silaturahim antara sukarelawan dengan penduduk setempat di sekitar Bandar Kangar.",
+                    "Memberi pengalaman dalam pengurusan aktiviti kemasyarakatan bermula daripada penyediaan makanan sehingga pengedaran."
+                ],
+                summary: [
+                    "Program Mengedar Bubur Lambuk anjuran Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) melibatkan gotong-royong menyediakan bahan mentah, memasak bubur lambuk, membungkus serta mengagihkannya kepada penduduk sekitar Bandar Kangar."
+                ],
+                reflection: [
+                    "Program ini memberi kesedaran kepada saya tentang nilai berkongsi rezeki dan kepentingan menjaga kebersihan serta keselamatan semasa penyediaan makanan berskala besar untuk komuniti."
+                ]
+            }
+        ];
+
+        // Pemboleh ubah keadaan (State)
+        let currentCategory = 'ALL';
+
+        // Konfigurasi Metadata Kategori
+        const categoryMeta = {
+            'A': {
+                title: 'BAHAGIAN A: BANTU MULA',
+                subtitle: 'Latihan pengurusan risiko, simulasi bencana dan kemahiran asas pertolongan cemas.',
+                icon: 'heart-pulse',
+                headerBg: 'bg-rose-50/80 border-rose-200',
+                iconBg: 'bg-rose-100 text-rose-700',
+                titleColor: 'text-rose-900',
+                accentText: 'text-rose-700'
+            },
+            'B': {
+                title: 'BAHAGIAN B: KEBAJIKAN AM (WAJIB)',
+                subtitle: 'Projek perkhidmatan masyarakat yang melibatkan komuniti setempat, institusi, sekolah, serta perkhidmatan sokongan program.',
+                icon: 'users',
+                headerBg: 'bg-blue-50/80 border-blue-200',
+                iconBg: 'bg-blue-100 text-blue-700',
+                titleColor: 'text-blue-900',
+                accentText: 'text-blue-700'
+            },
+            'C': {
+                title: 'BAHAGIAN C: PEMELIHARAAN ALAM SEKITAR',
+                subtitle: 'Kempen, gotong-royong pembersihan, kelestarian persekitaran semula jadi, kawasan geotapak & denai rekreasi.',
+                icon: 'trees',
+                headerBg: 'bg-emerald-50/80 border-emerald-200',
+                iconBg: 'bg-emerald-100 text-emerald-700',
+                titleColor: 'text-emerald-900',
+                accentText: 'text-emerald-700'
+            },
+            'D': {
+                title: 'BAHAGIAN D: KEBAJIKAN',
+                subtitle: 'Bantuan bencana alam, agihan bantuan persekolahan B40, dan program makanan/kebajikan komuniti.',
+                icon: 'hand-heart',
+                headerBg: 'bg-amber-50/80 border-amber-200',
+                iconBg: 'bg-amber-100 text-amber-700',
+                titleColor: 'text-amber-900',
+                accentText: 'text-amber-700'
+            }
+        };
+
+        // Rujukan Elemen DOM
+        const categorizedSections = document.getElementById('categorized-sections');
+        const flipbookSection = document.getElementById('flipbook-section');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const filteredSummary = document.getElementById('filtered-summary');
+        const tableTitle = document.getElementById('table-title');
+
+        // Fungsi memaparkan jadual-jadual yang diasingkan mengikut kategori
+        function renderTable() {
+            if (currentCategory === 'FLIPBOOK') {
+                categorizedSections.classList.add('hidden');
+                flipbookSection.classList.remove('hidden');
+                tableTitle.textContent = 'Flipbook Laporan Penuh';
+                filteredSummary.textContent = 'Paparan Dokumen Digital (82 Halaman)';
+                lucide.createIcons();
+                return;
+            }
+
+            categorizedSections.classList.remove('hidden');
+            if (currentCategory === 'ALL') {
+                flipbookSection.classList.remove('hidden');
+            } else {
+                flipbookSection.classList.add('hidden');
+            }
+
+            const categoriesToRender = currentCategory === 'ALL' ? ['A', 'B', 'C', 'D'] : [currentCategory];
+
+            categorizedSections.innerHTML = '';
+            let grandTotalCount = 0;
+            let grandTotalHours = 0;
+
+            categoriesToRender.forEach(catKey => {
+                const meta = categoryMeta[catKey];
+                const items = activitiesData.filter(item => item.category === catKey);
+
+                const sectionHours = items.reduce((sum, item) => sum + item.hours, 0);
+                grandTotalCount += items.length;
+                grandTotalHours += sectionHours;
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden';
+
+                const rowsHtml = items.map((item, index) => `
+                    <tr onclick="openModal('${item.id}')" class="hover:bg-slate-50/90 transition cursor-pointer group">
+                        <td class="py-3.5 px-4 text-center font-medium text-slate-500">${index + 1}.</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-semibold text-slate-900 group-hover:text-indigo-700 transition">${item.title}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${item.role}</div>
+                            <div class="text-xs text-slate-400 mt-0.5 md:hidden">${item.location}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${item.date}</td>
+                        <td class="py-3.5 px-4 text-slate-600 hidden md:table-cell">${item.location}</td>
+                        <td class="py-3.5 px-4 text-center font-bold text-slate-800 whitespace-nowrap">${item.hours} Jam</td>
+                        <td class="py-3.5 px-4 text-center no-print">
+                            <button onclick="event.stopPropagation(); openModal('${item.id}')" 
+                                    class="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-slate-300 group-hover:border-indigo-500 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 text-xs font-medium rounded-lg transition shadow-2xs cursor-pointer">
+                                <span>Perincian</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+
+                sectionEl.innerHTML = `
+                    <!-- Pengepala Bahagian Kategori -->
+                    <div class="px-6 py-4 border-b ${meta.headerBg} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl ${meta.iconBg} shrink-0 mt-0.5">
+                                <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold ${meta.titleColor}">${meta.title}</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">${meta.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+                            <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200/80 text-xs font-bold ${meta.accentText} shadow-2xs">
+                                ${items.length} Program • ${sectionHours} Jam
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Jadual Khusus Kategori -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                    <th class="py-3 px-4 w-14 text-center">Bil</th>
+                                    <th class="py-3 px-4">Nama Program & Peranan</th>
+                                    <th class="py-3 px-4 w-40">Tarikh</th>
+                                    <th class="py-3 px-4 w-56 hidden md:table-cell">Tempat</th>
+                                    <th class="py-3 px-4 w-28 text-center">Tempoh</th>
+                                    <th class="py-3 px-4 w-32 text-center no-print">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                ${rowsHtml}
+                            </tbody>
+                            <tfoot class="bg-slate-50/80 border-t-2 border-slate-200 font-bold text-slate-900 text-sm">
+                                <tr>
+                                    <td colspan="4" class="py-3 px-4 text-right uppercase tracking-wide text-xs text-slate-600">
+                                        Jumlah Jam Penglibatan (${meta.title}):
+                                    </td>
+                                    <td class="py-3 px-4 text-center ${meta.accentText} text-base">
+                                        ${sectionHours} Jam
+                                    </td>
+                                    <td class="no-print"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    ${catKey === 'C' ? `
+                    <!-- Flipbook Log Pemantauan Pemeliharaan Alam Sekitar (Bawah Bahagian C) -->
+                    <div class="no-print border-t border-emerald-200 bg-emerald-50/40">
+                        <div class="px-6 py-3.5 border-b border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="p-2 rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-emerald-950">Flipbook: Log Pemantauan Pemeliharaan Alam Sekitar</h4>
+                                    <p class="text-xs text-slate-600">Rekod log pemantauan dan lampiran pemeliharaan alam sekitar (Flipsnack).</p>
+                                </div>
+                            </div>
+                            <a href="https://www.flipsnack.com/C6B7A7F7C6F/log-pemantauan-pemeliharaan-alam-sekitar" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium rounded-lg transition shadow-2xs self-start sm:self-center">
+                                <span>Buka Skrin Penuh</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                        <div class="w-full bg-slate-100">
+                            <iframe src="https://player.flipsnack.com/index.html?hash=QzZCN0E3RjdDNkYrZHU4YmpqaG83aw==" 
+                                    width="100%" 
+                                    height="480" 
+                                    seamless="seamless" 
+                                    scrolling="no" 
+                                    frameBorder="0" 
+                                    allowFullScreen 
+                                    allow="autoplay; clipboard-read; clipboard-write"
+                                    class="w-full h-[65vh] min-h-[480px] border-0" 
+                                    title="Flipbook Log Pemantauan Pemeliharaan Alam Sekitar">
+                            </iframe>
+                        </div>
+                    </div>
+                    ` : ''}
+                `;
+
+                categorizedSections.appendChild(sectionEl);
+            });
+
+            // Kemaskini ringkasan statistik paparan
+            filteredSummary.textContent = `Jumlah Paparan: ${grandTotalCount} aktiviti (${grandTotalHours} Jam)`;
+
+            // Kemaskini tajuk paparan mengikut tab
+            const titles = {
+                'ALL': 'Pelaporan Mengikut Kategori (Semua Bahagian A – D)',
+                'A': 'Bahagian A: Bantu Mula',
+                'B': 'Bahagian B: Kebajikan Am (Wajib)',
+                'C': 'Bahagian C: Pemeliharaan Alam Sekitar',
+                'D': 'Bahagian D: Kebajikan',
+                'FLIPBOOK': 'Flipbook Laporan Penuh'
+            };
+            tableTitle.textContent = titles[currentCategory] || titles['ALL'];
+
+            // Render semula ikon Lucide
+            lucide.createIcons();
+        }
+
+        // Fungsi menukar kategori penapis
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            tabButtons.forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                }
+            });
+            renderTable();
+        }
+
+        // Event Listeners untuk Tab dan Carian
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+        });
+
+        // Event Listeners untuk Tab
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+        });
+
+        // Fungsi membuka Modal Perincian Laporan
+        function openModal(id) {
+            const item = activitiesData.find(act => act.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-badge').textContent = item.categoryName;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-hours').textContent = item.timeDetail;
+            document.getElementById('modal-location').textContent = item.location;
+
+            // Peranan
+            const roleContainer = document.getElementById('modal-role-container');
+            if (item.role) {
+                document.getElementById('modal-role').textContent = item.role;
+                roleContainer.classList.remove('hidden');
+            } else {
+                roleContainer.classList.add('hidden');
+            }
+
+            // Objektif
+            const objList = document.getElementById('modal-objectives');
+            objList.innerHTML = item.objectives.map(obj => `<li>${obj}</li>`).join('');
+
+            // Ringkasan
+            const summaryDiv = document.getElementById('modal-summary');
+            summaryDiv.innerHTML = item.summary.map(p => `<p>${p}</p>`).join('');
+
+            // Refleksi
+            const reflectionDiv = document.getElementById('modal-reflection');
+            reflectionDiv.innerHTML = item.reflection.map(p => `<p>${p}</p>`).join('');
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Fungsi menutup Modal
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal apabila klik di luar kotak modal atau tekan butang Escape
+        document.getElementById('detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ================= DATA & LOGIK INFOGRAFIK BANTU MULA (10 TOPIK) =================
+        const infographicTopics = {
+            1: {
+                badge: "TOPIK 01 • ASAS PERTOLONGAN CEMAS",
+                title: "Tujuan, Peraturan Rawatan Kecemasan & Keadaan Yang Memerlukannya",
+                color: "rose",
+                html: `
+                    <div class="space-y-4">
+                        <!-- Banner Visual Ilustrasi SVG Topik 1 -->
+                        <div class="bg-gradient-to-r from-rose-50 via-white to-indigo-50 p-4 rounded-xl border border-rose-200/80 flex flex-col md:flex-row items-center gap-5">
+                            <div class="w-full md:w-64 shrink-0 flex justify-center">
+                                <svg viewBox="0 0 280 130" class="w-full max-w-[260px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="8" y="8" width="264" height="114" rx="14" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2"/>
+                                    <!-- Palang Kecemasan -->
+                                    <rect x="34" y="32" width="66" height="66" rx="14" fill="#E11D48"/>
+                                    <rect x="61" y="45" width="12" height="40" rx="3" fill="white"/>
+                                    <rect x="47" y="59" width="40" height="12" rx="3" fill="white"/>
+                                    <!-- Aliran DRABC -->
+                                    <circle cx="132" cy="46" r="14" fill="#4F46E5"/><text x="132" y="50" text-anchor="middle" fill="white" font-size="11" font-weight="bold">D</text>
+                                    <line x1="146" y1="46" x2="162" y2="46" stroke="#94A3B8" stroke-width="2"/>
+                                    <circle cx="176" cy="46" r="14" fill="#4F46E5"/><text x="176" y="50" text-anchor="middle" fill="white" font-size="11" font-weight="bold">R</text>
+                                    <line x1="190" y1="46" x2="206" y2="46" stroke="#94A3B8" stroke-width="2"/>
+                                    <circle cx="220" cy="46" r="14" fill="#4F46E5"/><text x="220" y="50" text-anchor="middle" fill="white" font-size="11" font-weight="bold">A</text>
+                                    <circle cx="154" cy="84" r="14" fill="#059669"/><text x="154" y="88" text-anchor="middle" fill="white" font-size="11" font-weight="bold">B</text>
+                                    <line x1="168" y1="84" x2="184" y2="84" stroke="#94A3B8" stroke-width="2"/>
+                                    <circle cx="198" cy="84" r="14" fill="#DC2626"/><text x="198" y="88" text-anchor="middle" fill="white" font-size="11" font-weight="bold">C</text>
+                                    <rect x="222" y="71" width="38" height="26" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+                                    <text x="241" y="88" text-anchor="middle" fill="#B45309" font-size="11" font-weight="bold">999</text>
+                                </svg>
+                            </div>
+                            <div class="text-xs text-slate-700 space-y-1.5">
+                                <h4 class="text-sm font-bold text-rose-900">Tindakan Awal Menyelamatkan Nyawa</h4>
+                                <p class="leading-relaxed">Pertolongan cemas ialah bantuan awal serta-merta yang diberikan kepada mangsa kemalangan atau sakit mengejut sebelum ketibaan ambulans atau pegawai perubatan bertauliah berpandukan prinsip <strong>3P</strong> dan semakan <strong>DRABC</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <!-- Kad 1: 3 Tujuan Utama (3P) -->
+                            <div class="bg-white p-5 rounded-xl border border-rose-200 shadow-2xs space-y-3">
+                                <div class="flex items-center gap-2 text-rose-700 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-rose-100 flex items-center justify-center text-xs font-extrabold">3P</span>
+                                    <h4>Tujuan Utama Rawatan (Prinsip 3P)</h4>
+                                </div>
+                                <div class="space-y-2.5 text-xs text-slate-700">
+                                    <div class="p-3 rounded-lg bg-rose-50/70 border border-rose-100">
+                                        <p class="font-bold text-rose-900">1. Menyelamatkan Nyawa (Preserve Life)</p>
+                                        <p class="mt-0.5 text-slate-600">Memastikan saluran pernafasan terbuka, mengawal pendarahan teruk dan memberi CPR jika perlu.</p>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-100">
+                                        <p class="font-bold text-amber-900">2. Mengelak Kecederaan Bertambah Teruk (Prevent Deterioration)</p>
+                                        <p class="mt-0.5 text-slate-600">Menstabilkan bahagian patah, melindungi luka daripada jangkitan dan mengalihkan mangsa dari bahaya.</p>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-100">
+                                        <p class="font-bold text-emerald-900">3. Menggalakkan Pemulihan (Promote Recovery)</p>
+                                        <p class="mt-0.5 text-slate-600">Memberi keyakinan, menenangkan mangsa dan mendapatkan rawatan perubatan profesional segera.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kad 2: Peraturan & Prinsip DRABC -->
+                            <div class="bg-white p-5 rounded-xl border border-indigo-200 shadow-2xs space-y-3">
+                                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-indigo-100 flex items-center justify-center text-xs font-extrabold">!</span>
+                                    <h4>Peraturan & Tindakan DRABC</h4>
+                                </div>
+                                <ul class="space-y-2 text-xs text-slate-700">
+                                    <li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">D</span> <span><strong>Danger (Bahaya):</strong> Nilai keselamatan diri, orang awam dan mangsa dahulu.</span></li>
+                                    <li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">R</span> <span><strong>Response (Tindak Balas):</strong> Periksa kesedaran mangsa (panggil & tepuk bahu).</span></li>
+                                    <li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">A</span> <span><strong>Airway (Saluran Udara):</strong> Dongakkan kepala dan angkat dagu mangsa.</span></li>
+                                    <li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">B</span> <span><strong>Breathing (Pernafasan):</strong> Lihat, dengar dan rasa pernafasan selama 10 saat.</span></li>
+                                    <li class="flex items-start gap-2"><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">C</span> <span><strong>Circulation (Peredaran):</strong> Kesan nadi / kawal pendarahan aktif & mula CPR.</span></li>
+                                </ul>
+                                <p class="text-[11px] bg-slate-100 p-2.5 rounded-lg text-slate-600"><strong>Peraturan Emas:</strong> Bertenang, jangan panik, hubungi talian kecemasan <strong>999</strong> segera & jangan beri makanan/minuman kepada mangsa tidak sedarkan diri.</p>
+                            </div>
+
+                            <!-- Kad 3: Keadaan Yang Memerlukan Rawatan Kecemasan -->
+                            <div class="bg-white p-5 rounded-xl border border-amber-200 shadow-2xs space-y-3">
+                                <div class="flex items-center gap-2 text-amber-800 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center text-xs font-extrabold">⚡</span>
+                                    <h4>Keadaan Yang Memerlukan Rawatan</h4>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Sesak / terhenti nafas</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Pendarahan teruk</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Pengsan / tidak sedar</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Kepatahan tulang</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Terbakar & melecur</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Keracunan & gigitan bisa</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Renjatan (Shock)</div>
+                                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">• Serangan jantung / strok</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                badge: "TOPIK 02 • ANATOMI ASAS MANUSIA",
+                title: "Struktur Tubuh Badan Manusia dan Peranannya",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs items-center">
+                        <!-- Ilustrasi SVG Anatomi Tubuh -->
+                        <div class="lg:col-span-4 bg-white p-4 rounded-xl border border-indigo-200 shadow-2xs flex flex-col items-center">
+                            <svg viewBox="0 0 220 260" class="w-full max-w-[200px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="210" height="250" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+                                <!-- Siluet Tubuh -->
+                                <circle cx="110" cy="36" r="18" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/>
+                                <!-- Otak -->
+                                <path d="M102 32C102 27 118 27 118 32C120 36 116 40 110 40C104 40 100 36 102 32Z" fill="#A855F7"/>
+                                <!-- Badan & Anggota -->
+                                <path d="M84 62C84 57 92 54 110 54C128 54 136 57 136 62L144 132H132L128 84V145L133 236H117L110 156L103 236H87L92 145V84L88 132H76L84 62Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+                                <!-- Paru-paru -->
+                                <ellipse cx="101" cy="84" rx="8" ry="15" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.2"/>
+                                <ellipse cx="119" cy="84" rx="8" ry="15" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.2"/>
+                                <!-- Jantung -->
+                                <circle cx="112" cy="86" r="5.5" fill="#EF4444"/>
+                                <!-- Perut & Usus -->
+                                <path d="M98 108C98 103 122 103 122 114C122 124 98 122 98 130C98 136 122 136 122 136" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Label Penunjuk -->
+                                <line x1="118" y1="32" x2="152" y2="24" stroke="#9333EA" stroke-width="1.2"/><text x="155" y="27" fill="#6B21A8" font-size="9" font-weight="bold">Otak (Saraf)</text>
+                                <line x1="126" y1="78" x2="152" y2="72" stroke="#0284C7" stroke-width="1.2"/><text x="155" y="75" fill="#0369A1" font-size="9" font-weight="bold">Paru-paru</text>
+                                <line x1="117" y1="88" x2="152" y2="96" stroke="#DC2626" stroke-width="1.2"/><text x="155" y="99" fill="#B91C1C" font-size="9" font-weight="bold">Jantung</text>
+                                <line x1="122" y1="122" x2="152" y2="124" stroke="#D97706" stroke-width="1.2"/><text x="155" y="127" fill="#B45309" font-size="9" font-weight="bold">Pencernaan</text>
+                                <line x1="92" y1="185" x2="62" y2="185" stroke="#475569" stroke-width="1.2"/><text x="14" y="188" fill="#334155" font-size="9" font-weight="bold">Rangka & Otot</text>
+                            </svg>
+                            <span class="text-[11px] font-semibold text-slate-500 mt-2">Rajah Kedudukan Organ Vital & Sistem Tubuh</span>
+                        </div>
+
+                        <!-- 6 Kad Sistem Tubuh -->
+                        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold mb-1.5">1. Sistem Rangka (206 Tulang)</span>
+                                <p class="text-slate-600 leading-relaxed">Menyokong bentuk badan, melindungi organ vital (tengkorak lindungi otak, sangkar rusuk lindungi jantung & paru-paru) serta tempat pelekatan otot.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold mb-1.5">2. Sistem Otot</span>
+                                <p class="text-slate-600 leading-relaxed">Otot rangka, otot licin & otot jantung. Menghasilkan pergerakan tubuh melalui pengecutan/pengenduran, mengekalkan postur serta menjana haba badan.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold mb-1.5">3. Sistem Saraf</span>
+                                <p class="text-slate-600 leading-relaxed">Otak, saraf tunjang & rangkaian saraf. Pusat kawalan utama yang menerima rangsangan, menyelaras tindak balas refleks serta mengawal fungsi organ.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold mb-1.5">4. Sistem Peredaran Darah</span>
+                                <p class="text-slate-600 leading-relaxed">Jantung, darah & pembuluh darah. Mengangkut oksigen serta nutrien ke seluruh sel badan dan menyingkirkan karbon dioksida serta bahan kumuh.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold mb-1.5">5. Sistem Pernafasan</span>
+                                <p class="text-slate-600 leading-relaxed">Hidung, farinks, larinks, trakea, bronkus & paru-paru. Membekalkan gas oksigen ke dalam darah dan menyingkirkan gas karbon dioksida.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold mb-1.5">6. Sistem Pencernaan & Kulit</span>
+                                <p class="text-slate-600 leading-relaxed"><strong>Pencernaan:</strong> Memecahkan makanan kepada nutrien. <strong>Kulit:</strong> Pelindung luar daripada kuman, kecederaan fizikal & kawalan suhu badan.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            3: {
+                badge: "TOPIK 03 • KARDIOVASKULAR",
+                title: "Peredaran Darah Manusia Serta Jenis Pembuluh Darah",
+                html: `
+                    <div class="space-y-4 text-xs">
+                        <!-- Rajah SVG Peredaran Darah & Keratan Rentas Pembuluh -->
+                        <div class="bg-white p-4 rounded-xl border border-red-200 shadow-2xs grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                            <div class="flex flex-col items-center">
+                                <svg viewBox="0 0 300 130" class="w-full max-w-[290px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="4" width="292" height="122" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
+                                    <!-- Paru-paru Atas -->
+                                    <rect x="105" y="12" width="90" height="24" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+                                    <text x="150" y="27" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="bold">PARU-PARU</text>
+                                    <!-- Jantung Tengah -->
+                                    <rect x="112" y="52" width="76" height="28" rx="8" fill="#DC2626"/>
+                                    <text x="150" y="69" text-anchor="middle" fill="white" font-size="10" font-weight="bold">JANTUNG</text>
+                                    <!-- Seluruh Badan Bawah -->
+                                    <rect x="95" y="94" width="110" height="24" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+                                    <text x="150" y="109" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold">SELURUH BADAN</text>
+                                    <!-- Anak Panah Kiri (Terdeoksigen - Biru) -->
+                                    <path d="M112 106H55V66H110" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="4 2"/>
+                                    <path d="M112 62H68V24H103" stroke="#2563EB" stroke-width="2.5"/>
+                                    <text x="14" y="68" fill="#1D4ED8" font-size="8.5" font-weight="bold">Darah Kurang O₂</text>
+                                    <!-- Anak Panah Kanan (Beroksigen - Merah) -->
+                                    <path d="M197 24H232V62H190" stroke="#DC2626" stroke-width="2.5"/>
+                                    <path d="M190 68H245V106H207" stroke="#DC2626" stroke-width="2.5"/>
+                                    <text x="218" y="48" fill="#B91C1C" font-size="8.5" font-weight="bold">Kaya O₂</text>
+                                </svg>
+                                <span class="text-[11px] font-semibold text-slate-500 mt-1">Kitaran Peredaran Pulmonari & Sistemik</span>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <svg viewBox="0 0 300 130" class="w-full max-w-[290px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="4" width="292" height="122" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+                                    <!-- Arteri -->
+                                    <circle cx="58" cy="56" r="28" fill="#FCA5A5" stroke="#DC2626" stroke-width="5"/>
+                                    <circle cx="58" cy="56" r="12" fill="#DC2626"/>
+                                    <text x="58" y="102" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="bold">ARTERI</text>
+                                    <text x="58" y="114" text-anchor="middle" fill="#64748B" font-size="8">Dinding Tebal</text>
+                                    <!-- Vena -->
+                                    <circle cx="150" cy="56" r="28" fill="#93C5FD" stroke="#2563EB" stroke-width="2.5"/>
+                                    <circle cx="150" cy="56" r="20" fill="#3B82F6"/>
+                                    <text x="150" y="102" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="bold">VENA</text>
+                                    <text x="150" y="114" text-anchor="middle" fill="#64748B" font-size="8">Lumen Besar + Injap</text>
+                                    <!-- Kapilari -->
+                                    <circle cx="242" cy="56" r="14" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.5"/>
+                                    <circle cx="242" cy="56" r="9" fill="#9333EA"/>
+                                    <text x="242" y="102" text-anchor="middle" fill="#6B21A8" font-size="10" font-weight="bold">KAPILARI</text>
+                                    <text x="242" y="114" text-anchor="middle" fill="#64748B" font-size="8">Dinding 1 Sel</text>
+                                </svg>
+                                <span class="text-[11px] font-semibold text-slate-500 mt-1">Perbandingan Keratan Rentas 3 Pembuluh Darah</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <!-- Aliran Peredaran Berganda -->
+                            <div class="lg:col-span-5 bg-white p-4 rounded-xl border border-red-200 shadow-2xs space-y-2.5">
+                                <h4 class="font-bold text-sm text-red-800 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                                    Sistem Peredaran Darah Berganda
+                                </h4>
+                                <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
+                                    <p class="font-bold text-sky-900">1. Peredaran Pulmonari (Jantung ↔ Paru-paru)</p>
+                                    <p class="text-slate-600 mt-1">Darah terdeoksigen dipam dari ventrikel kanan ke paru-paru untuk pertukaran gas, lalu kembali sebagai darah beroksigen ke atrium kiri.</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                    <p class="font-bold text-rose-900">2. Peredaran Sistemik (Jantung ↔ Seluruh Badan)</p>
+                                    <p class="text-slate-600 mt-1">Darah beroksigen dipam dari ventrikel kiri melalui aorta ke seluruh tisu badan, dan darah terdeoksigen kembali ke atrium kanan melalui vena kava.</p>
+                                </div>
+                            </div>
+
+                            <!-- 3 Jenis Pembuluh Darah -->
+                            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="bg-white p-4 rounded-xl border-t-4 border-t-red-600 border border-slate-200 shadow-2xs space-y-2">
+                                    <h5 class="font-bold text-red-700 text-sm">Arteri (Nadi)</h5>
+                                    <p class="text-slate-600">Membawa darah <strong>keluar dari jantung</strong> (kebanyakannya beroksigen kecuali arteri pulmonari).</p>
+                                    <ul class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-100">
+                                        <li>• Dinding tebal, berotot & kenyal</li>
+                                        <li>• Tekanan darah tinggi & berdenyut</li>
+                                        <li>• Tiada injap (kecuali pangkal aorta)</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border-t-4 border-t-blue-600 border border-slate-200 shadow-2xs space-y-2">
+                                    <h5 class="font-bold text-blue-700 text-sm">Vena (Pembuluh Balik)</h5>
+                                    <p class="text-slate-600">Membawa darah <strong>kembali ke jantung</strong> (kebanyakannya terdeoksigen kecuali vena pulmonari).</p>
+                                    <ul class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-100">
+                                        <li>• Dinding nipis & lumen besar</li>
+                                        <li>• Tekanan darah rendah & mengalir sekata</li>
+                                        <li>• <strong>Mempunyai injap</strong> elak darah patah balik</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border-t-4 border-t-purple-600 border border-slate-200 shadow-2xs space-y-2">
+                                    <h5 class="font-bold text-purple-700 text-sm">Kapilari Darah</h5>
+                                    <p class="text-slate-600">Rangkaian salur halus yang menghubungkan arteriol dan venul di dalam tisu badan.</p>
+                                    <ul class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-100">
+                                        <li>• Dinding setebal <strong>satu sel</strong> sahaja</li>
+                                        <li>• Tapak pertukaran gas, nutrien & bahan kumuh</li>
+                                        <li>• Aliran darah sangat perlahan</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            4: {
+                badge: "TOPIK 04 • PENGURUSAN LUKA & PENDARAHAN",
+                title: "Jenis Luka, Pembalutan & Cara Menghentikan Pendarahan (Mulut, Hidung & Telinga)",
+                html: `
+                    <div class="space-y-4 text-xs">
+                        <!-- Ilustrasi SVG Kawalan Pendarahan & Pembalutan -->
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                            <div class="flex flex-col items-center p-2 bg-rose-50/50 rounded-lg">
+                                <svg viewBox="0 0 180 95" class="w-full max-w-[170px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Lengan & Tekanan Terus -->
+                                    <rect x="20" y="52" width="140" height="22" rx="11" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                                    <rect x="68" y="45" width="44" height="10" rx="3" fill="white" stroke="#DC2626" stroke-width="1.5"/>
+                                    <path d="M90 14V39M90 39L82 31M90 39L98 31" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <text x="90" y="88" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="bold">1. Tekanan Terus + Tinggi</text>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-center p-2 bg-indigo-50/50 rounded-lg">
+                                <svg viewBox="0 0 180 95" class="w-full max-w-[170px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Balutan Cincin & Gulung -->
+                                    <circle cx="55" cy="44" r="22" stroke="#4F46E5" stroke-width="7" fill="#EEF2FF"/>
+                                    <circle cx="55" cy="44" r="6" fill="#DC2626"/>
+                                    <rect x="102" y="28" width="54" height="32" rx="6" fill="white" stroke="#4F46E5" stroke-width="2"/>
+                                    <line x1="114" y1="28" x2="124" y2="60" stroke="#6366F1" stroke-width="2"/>
+                                    <line x1="130" y1="28" x2="140" y2="60" stroke="#6366F1" stroke-width="2"/>
+                                    <text x="90" y="88" text-anchor="middle" fill="#3730A3" font-size="9.5" font-weight="bold">2. Balutan Cincin & Gulung</text>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-center p-2 bg-amber-50/50 rounded-lg">
+                                <svg viewBox="0 0 180 95" class="w-full max-w-[170px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Pendarahan Hidung: Tunduk Depan -->
+                                    <circle cx="84" cy="34" r="18" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+                                    <path d="M101 36L112 42L101 46" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+                                    <path d="M114 42H128" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M76 52L64 76H104L92 52" fill="#93C5FD" stroke="#2563EB" stroke-width="1.5"/>
+                                    <text x="90" y="88" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold">3. Hidung: Tunduk & Picit</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Jenis Luka -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
+                                <h4 class="font-bold text-sm text-rose-800">A. Jenis-Jenis Luka Utama</h4>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100"><strong>1. Luka Terhiris (Incised):</strong> Tepi luka lurus akibat pisau/kaca; darah mengalir banyak.</div>
+                                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100"><strong>2. Luka Melecet (Abrasion):</strong> Lapisan kulit luar tergesel pada permukaan kasar.</div>
+                                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100"><strong>3. Luka Tercucuk (Puncture):</strong> Luka dalam berliang kecil akibat paku/jarum; risiko tetanus tinggi.</div>
+                                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100"><strong>4. Luka Terkoyak (Laceration):</strong> Tepi kulit koyak tidak sekata akibat jentera/kemalangan.</div>
+                                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100 col-span-2"><strong>5. Luka Lebam (Contusion):</strong> Pendarahan dalaman di bawah kulit akibat hentakan tumpul tanpa kulit terkoyak.</div>
+                                </div>
+                            </div>
+
+                            <!-- Jenis Pembalutan -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
+                                <h4 class="font-bold text-sm text-indigo-800">B. Jenis Pembalutan & Kaedah Kawalan</h4>
+                                <ul class="space-y-1.5 text-slate-700">
+                                    <li>• <strong>Pembalut Gulung (Roller Bandage):</strong> Balutan lingkaran (spiral), angka lapan (figure-of-eight) untuk sendi, dan balutan berbalik.</li>
+                                    <li>• <strong>Kain Anduh Tiga Segi:</strong> Digunakan sebagai balutan kepala, tapak tangan/kaki, balutan cincin (untuk objek tercucuk) dan anduh penyokong.</li>
+                                    <li>• <strong>Pembalut Berpelekat / Kasa Steril:</strong> Menutup luka kecil selepas dicuci dengan antiseptik.</li>
+                                    <li class="p-2 bg-rose-50 rounded-lg text-rose-900 font-medium"><strong>Prinsip Kawalan Darah (Tekanan & Tinggi):</strong> Tekan terus pada luka menggunakan kain bersih, tinggikan anggota cedera melebihi paras jantung & balut kemas (jangan terlalu ketat).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Pendarahan Rongga (Mulut, Hidung, Telinga) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-rose-50/70 p-4 rounded-xl border border-rose-200">
+                                <h5 class="font-bold text-rose-900 mb-1">1. Pendarahan Hidung (Epistaxis)</h5>
+                                <p class="text-slate-700">Duduk dan <strong>tundukkan kepala ke hadapan</strong> (elak darah masuk tekak). Picit bahagian lembut hidung selama 10-15 minit, bernafas melalui mulut dan tuam sejuk di pangkal hidung.</p>
+                            </div>
+                            <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+                                <h5 class="font-bold text-amber-900 mb-1">2. Pendarahan Mulut</h5>
+                                <p class="text-slate-700">Duduk dengan kepala condong ke hadapan supaya darah mengalir keluar. Tekan tempat berdarah (bibir/gusi/soket gigi) menggunakan kasa bersih selama 10 minit. Elak berkumur air panas.</p>
+                            </div>
+                            <div class="bg-purple-50/70 p-4 rounded-xl border border-purple-200">
+                                <h5 class="font-bold text-purple-900 mb-1">3. Pendarahan Telinga</h5>
+                                <p class="text-slate-700"><strong>JANGAN sumbat</strong> lubang telinga! Baringkan mangsa mengiring dengan bahagian telinga berdarah menghadap ke bawah bagi membenarkan cecair mengalir keluar, tutup longgar dengan kasa steril & rujuk hospital (risiko retak tengkorak).</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            5: {
+                badge: "TOPIK 05 • BISA & SENGATAN",
+                title: "Cara Rawatan Gigitan Serangga, Binatang Kecil dan Binatang Berbisa",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">1. Sengatan Serangga</span>
+                                <!-- Ikon Lebah/Sengat SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#FEF3C7"/>
+                                    <ellipse cx="24" cy="26" rx="10" ry="7" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>
+                                    <line x1="20" y1="20" x2="20" y2="32" stroke="#78350F" stroke-width="2"/>
+                                    <line x1="26" y1="20" x2="26" y2="32" stroke="#78350F" stroke-width="2"/>
+                                    <ellipse cx="21" cy="16" rx="5" ry="3.5" fill="white" stroke="#94A3B8"/>
+                                    <ellipse cx="27" cy="16" rx="5" ry="3.5" fill="white" stroke="#94A3B8"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• Keluarkan sengat dengan <strong>mengikis menggunakan objek nipis/kad</strong> (jangan picit pundi bisa menggunakan penyepit).</li>
+                                <li>• Cuci kawasan sengatan dengan sabun dan air bersih.</li>
+                                <li>• Tuam pek ais selama 10-15 minit untuk mengurangkan bengkak dan kesakitan.</li>
+                                <li>• Pantau tanda alahan teruk (<em>anaphylaxis</em>: sesak nafas, bengkak muka) dan hantar ke klinik segera.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-blue-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">2. Binatang Kecil</span>
+                                <!-- Ikon Cuci Air SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#DBEAFE"/>
+                                    <path d="M24 12C24 12 15 22 15 28C15 33 19 37 24 37C29 37 33 33 33 28C33 22 24 12 24 12Z" fill="#2563EB"/>
+                                    <path d="M20 28C20 30.5 21.8 32.5 24 32.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• Cuci luka di bawah <strong>air mengalir dan sabun selama sekurang-kurangnya 15 minit</strong> bagi menyingkirkan air liur/bakteria.</li>
+                                <li>• Sapu larutan antiseptik (povidone-iodine) dan tutup dengan pembalut steril.</li>
+                                <li>• Dapatkan rawatan doktor segera untuk suntikan pencegahan <strong>kancing gigi (Tetanus)</strong> dan <strong>anjing gila (Rabies)</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-red-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">3. Binatang Berbisa</span>
+                                <!-- Ikon Amaran Bisa SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#FEE2E2"/>
+                                    <path d="M24 11L38 35H10L24 11Z" fill="#DC2626"/>
+                                    <rect x="22.5" y="19" width="3" height="8" rx="1.5" fill="white"/>
+                                    <circle cx="24" cy="31" r="1.8" fill="white"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• Tenangkan mangsa dan <strong>hadkan pergerakan</strong> anggota yang digigit (pasang anduh/tuap agar bisa tidak cepat merebak).</li>
+                                <li>• Tanggalkan cincin, jam tangan atau pakaian ketat sebelum bahagian tersebut membengkak.</li>
+                                <li>• Pastikan bahagian digigit berada <strong>lebih rendah dari paras jantung</strong>.</li>
+                                <li class="p-2 bg-red-50 rounded text-red-900 font-semibold">AMARAN: JANGAN toreh luka, JANGAN hisap bisa dengan mulut, dan JANGAN ikat tourniquet terlalu ketat!</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            6: {
+                badge: "TOPIK 06 • TOKSIKOLOGI & KERACUNAN",
+                title: "Punca dan Cara Merawat Keracunan (Makanan, Bahan Kimia & Lain-Lain)",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-emerald-800">1. Keracunan Makanan</h4>
+                                <svg viewBox="0 0 44 44" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="22" cy="22" r="20" fill="#D1FAE5"/>
+                                    <path d="M15 16H29L27 32H17L15 16Z" fill="#10B981" stroke="#047857" stroke-width="1.5"/>
+                                    <path d="M16 22H28" stroke="white" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <p class="text-slate-500"><strong>Punca:</strong> Bakteria (<em>Salmonella, E. coli</em>), makanan basi/tercemar, kulat atau penyediaan tidak bersih.</p>
+                            <div class="p-2.5 bg-emerald-50/70 rounded-lg space-y-1 text-slate-700">
+                                <p class="font-bold text-emerald-900">Tindakan Rawatan:</p>
+                                <p>• Rehatkan mangsa dan beri minum <strong>air kosong atau larutan garam rehidrasi (ORS)</strong> sedikit demi sedikit untuk elak dehidrasi.</p>
+                                <p>• Simpan sampel muntah/makanan untuk ujian hospital jika gejala berlarutan.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-rose-800">2. Keracunan Bahan Kimia</h4>
+                                <svg viewBox="0 0 44 44" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="22" cy="22" r="20" fill="#FFE4E6"/>
+                                    <path d="M18 12H26V17L30 29C30.5 30.5 29.4 32 27.8 32H16.2C14.6 32 13.5 30.5 14 29L18 17V12Z" fill="#E11D48"/>
+                                    <line x1="16" y1="24" x2="28" y2="24" stroke="white" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <p class="text-slate-500"><strong>Punca:</strong> Peluntur, asid, alkali, racun serangga, atau bahan pencuci industri.</p>
+                            <div class="p-2.5 bg-rose-50/70 rounded-lg space-y-1 text-slate-700">
+                                <p class="font-bold text-rose-900">Tindakan Rawatan:</p>
+                                <p>• <strong>JANGAN paksa mangsa muntah</strong> (bahan terhakis akan mencederakan esofagus kali kedua).</p>
+                                <p>• Bilas bibir/mulut dengan air sejuk. Jika terkena kulit/mata, alirkan air bersih selama 20 minit.</p>
+                                <p>• Bawa bekas/label bahan kimia bersama mangsa ke hospital.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-indigo-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-indigo-800">3. Keracunan Gas & Ubat</h4>
+                                <svg viewBox="0 0 44 44" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="22" cy="22" r="20" fill="#E0E7FF"/>
+                                    <path d="M14 26C14 22.5 17 20 20.5 20C22 17.5 25.5 17.5 27.5 20C30.5 20.5 32 23 31 26H14Z" fill="#4F46E5"/>
+                                </svg>
+                            </div>
+                            <p class="text-slate-500"><strong>Punca:</strong> Sedutan gas karbon monoksida/asap beracun atau pengambilan ubat berlebihan (overdose).</p>
+                            <div class="p-2.5 bg-indigo-50/70 rounded-lg space-y-1 text-slate-700">
+                                <p class="font-bold text-indigo-900">Tindakan Rawatan:</p>
+                                <p>• <strong>Gas:</strong> Alihkan mangsa ke kawasan udara segar dengan segera (pastikan keselamatan penyelamat).</p>
+                                <p>• <strong>Ubat:</strong> Hubungi 999, periksa pernafasan/nadi dan letakkan dalam posisi pemulihan jika tidak sedarkan diri tetapi bernafas.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            7: {
+                badge: "TOPIK 07 • RESPIRATORI",
+                title: "Sistem Pernafasan Manusia & Rawatan Bantu Mula Permasalahan Pernafasan",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs items-center">
+                        <!-- Ilustrasi SVG Sistem Pernafasan -->
+                        <div class="lg:col-span-5 bg-white p-4 rounded-xl border border-sky-200 shadow-2xs space-y-2.5">
+                            <h4 class="font-bold text-sm text-sky-900">Rajah & Laluan Sistem Pernafasan</h4>
+                            <div class="flex justify-center">
+                                <svg viewBox="0 0 260 155" class="w-full max-w-[250px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="4" width="252" height="147" rx="12" fill="#F0F9FF" stroke="#BAE6FD"/>
+                                    <!-- Trakea -->
+                                    <rect x="124" y="18" width="12" height="44" rx="4" fill="#94A3B8"/>
+                                    <line x1="124" y1="28" x2="136" y2="28" stroke="white" stroke-width="1.5"/>
+                                    <line x1="124" y1="38" x2="136" y2="38" stroke="white" stroke-width="1.5"/>
+                                    <line x1="124" y1="48" x2="136" y2="48" stroke="white" stroke-width="1.5"/>
+                                    <!-- Paru-paru Kiri & Kanan -->
+                                    <path d="M122 58C96 58 76 82 76 116C76 128 88 134 116 130C120 129 122 124 122 116V58Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+                                    <path d="M138 58C164 58 184 82 184 116C184 128 172 134 144 130C140 129 138 124 138 116V58Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+                                    <!-- Bronkus -->
+                                    <path d="M130 60L106 84M130 60L154 84" stroke="#0369A1" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Diafragma -->
+                                    <path d="M74 138C105 128 155 128 186 138" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Label -->
+                                    <text x="144" y="34" fill="#334155" font-size="9" font-weight="bold">Trakea</text>
+                                    <text x="20" y="96" fill="#0369A1" font-size="9" font-weight="bold">Paru-paru</text>
+                                    <text x="192" y="96" fill="#0369A1" font-size="9" font-weight="bold">Alveolus</text>
+                                    <text x="192" y="142" fill="#BE123C" font-size="9" font-weight="bold">Diafragma</text>
+                                </svg>
+                            </div>
+                            <p class="text-slate-600"><strong>Laluan:</strong> Hidung → Farinks → Larinks → Trakea → Bronkus → Bronkiol → <strong>Alveolus</strong>.</p>
+                        </div>
+
+                        <!-- Permasalahan Pernafasan & Bantu Mula -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-rose-700">1. Tercekik (Choking)</h5>
+                                <p class="text-slate-600">Galakkan batuk jika separa tersumbat. Jika tersumbat penuh: beri <strong>5 tepukan belakang</strong> diikuti <strong>5 tekanan abdomen (Heimlich Maneuver)</strong> secara bergilir sehingga objek keluar.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-indigo-700">2. Serangan Asma (Lelah)</h5>
+                                <p class="text-slate-600">Dudukkan mangsa tegak sedikit condong ke hadapan, longgarkan pakaian ketat, tenangkan mangsa dan bantu gunakan <strong>alat sedut (inhaler)</strong> miliknya setiap beberapa minit.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-amber-700">3. Lemas / Hiperventilasi</h5>
+                                <p class="text-slate-600"><strong>Lemas:</strong> Keluarkan dari air dengan selamat, periksa pernafasan dan mula CPR segera. <strong>Hiperventilasi:</strong> Bawa ke tempat tenang dan bimbing bernafas perlahan.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            8: {
+                badge: "TOPIK 08 • RESUSITASI KARDIOPULMONARI (CPR)",
+                title: "Teknik Pemulihan Pernafasan & Resusitasi (CPR & Posisi Pemulihan)",
+                html: `
+                    <div class="space-y-4 text-xs">
+                        <!-- Ilustrasi SVG CPR 30:2 & Posisi Pemulihan -->
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-2xs grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                            <div class="flex flex-col items-center p-2 bg-rose-50/40 rounded-lg">
+                                <svg viewBox="0 0 280 110" class="w-full max-w-[270px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Mangsa Baring & Tekanan Dada -->
+                                    <circle cx="48" cy="74" r="14" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+                                    <rect x="66" y="64" width="120" height="22" rx="8" fill="#93C5FD" stroke="#2563EB" stroke-width="1.5"/>
+                                    <!-- Tangan Penyelamat -->
+                                    <path d="M114 20V58M114 58L106 49M114 58L122 49" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="198" y="34" width="68" height="44" rx="10" fill="#DC2626"/>
+                                    <text x="232" y="54" text-anchor="middle" fill="white" font-size="13" font-weight="bold">30 : 2</text>
+                                    <text x="232" y="68" text-anchor="middle" fill="#FECDD3" font-size="8.5">100-120/min</text>
+                                    <text x="114" y="102" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="bold">Tekanan Dada (5-6 cm) & 2 Hembusan</text>
+                                </svg>
+                            </div>
+
+                            <div class="flex flex-col items-center p-2 bg-emerald-50/40 rounded-lg">
+                                <svg viewBox="0 0 280 110" class="w-full max-w-[270px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Posisi Pemulihan -->
+                                    <circle cx="58" cy="64" r="14" fill="#FDE68A" stroke="#047857" stroke-width="1.5"/>
+                                    <path d="M74 56H158L182 78L226 76" stroke="#10B981" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M84 58L66 72" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                                    <text x="140" y="102" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="bold">Posisi Pemulihan (Mangsa Bernafas)</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <div class="lg:col-span-2 bg-white p-4 rounded-xl border border-rose-200 shadow-2xs space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-bold text-sm text-rose-800">Langkah Resusitasi Kardiopulmonari (CPR) Dewasa</h4>
+                                    <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white font-bold">Nisbah 30 : 2</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                                        <p class="font-bold text-slate-900">Langkah 1: Tekanan Dada (30 Kali)</p>
+                                        <p class="text-slate-600 mt-1">Letakkan tumit tapak tangan di tengah tulang dada (sternum), tindih tangan kedua, luruskan siku dan tekan sedalam <strong>5 – 6 cm</strong> pada kadar <strong>100 – 120 tekanan/minit</strong>.</p>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                                        <p class="font-bold text-slate-900">Langkah 2: Hembusan Bantuan (2 Kali)</p>
+                                        <p class="text-slate-600 mt-1">Dongakkan kepala, angkat dagu (<em>Head-Tilt Chin-Lift</em>), picit hidung mangsa dan hembus selama <strong>1 saat setiap hembusan</strong> sehingga dada mangsa kelihatan naik.</p>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-slate-600 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                                    <strong>Nota Penting:</strong> Teruskan kitaran <strong>30 tekanan dada : 2 hembusan</strong> tanpa henti sehingga bantuan ambulans tiba, alat AED dipasang, atau mangsa menunjukkan tanda bernafas semula.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs space-y-2">
+                                <h4 class="font-bold text-sm text-emerald-800">Posisi Pemulihan (Recovery Position)</h4>
+                                <p class="text-slate-600">Digunakan apabila mangsa <strong>tidak sedarkan diri tetapi masih bernafas dengan normal</strong>:</p>
+                                <ol class="list-decimal pl-4 space-y-1 text-slate-700">
+                                    <li>Melutut di sisi mangsa dan luruskan kedua-dua kakinya.</li>
+                                    <li>Letakkan tangan mangsa yang terdekat pada sudut tepat (90°).</li>
+                                    <li>Tarik tangan jauh melintasi dada dan rapatkan belakang tapak tangan ke pipi mangsa.</li>
+                                    <li>Bengkokkan lutut kaki jauh, tarik ke arah penyelamat untuk mengiringkan badan mangsa.</li>
+                                    <li>Dongakkan sedikit kepala agar saluran udara kekal terbuka.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            9: {
+                badge: "TOPIK 09 • ORTOPEDIK & PENGANGKUTAN MANGSA",
+                title: "Rawatan Jenis Patah Tulang, Anduhan Serta Cara Memindahkan Mangsa Cedera",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                        <!-- Jenis Patah -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-indigo-800">1. Jenis Patah & Tuap</h4>
+                                <!-- Ikon Tulang & Tuap SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#E0E7FF"/>
+                                    <path d="M16 32L32 16" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M22 22L26 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• <strong>Patah Tertutup (Simple):</strong> Tulang patah tetapi kulit luar tidak terkoyak.</li>
+                                <li>• <strong>Patah Terbuka (Compound):</strong> Tulang patah menembusi kulit (risiko pendarahan & jangkitan tinggi).</li>
+                                <li>• <strong>Patah Melarat / Melintang / Remuk:</strong> Melibatkan kecederaan organ/saraf berhampiran.</li>
+                                <li class="p-2 bg-indigo-50 rounded text-indigo-900"><strong>Rawatan:</strong> Jangan cuba membetulkan tulang yang bengkok. Hentikan pendarahan jika luka terbuka, dan pasang <strong>tuap (splint)</strong> pada sendi atas dan bawah tempat patah.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Jenis Anduhan -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-amber-800">2. Jenis-Jenis Anduh</h4>
+                                <!-- Ikon Kain Anduh Tiga Segi SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#FEF3C7"/>
+                                    <path d="M12 18H36L24 34L12 18Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-2 text-slate-700">
+                                <li>• <strong>Anduh Besar (Arm Sling):</strong> Menyokong kecederaan lengan bawah, pergelangan tangan dan jari (ikatan buku sila di bahu sihat).</li>
+                                <li>• <strong>Anduh Tiga Segi / Menaik (Elevation Sling):</strong> Menyokong tangan/bahu dengan kedudukan lebih tinggi bagi mengurangkan bengkak dan pendarahan.</li>
+                                <li>• <strong>Anduh Kecil (Collar & Cuff):</strong> Mengampu pergelangan tangan secara ringkas bagi kecederaan ringan.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Cara Memindahkan Mangsa -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-emerald-800">3. Pemindahan Mangsa</h4>
+                                <!-- Ikon Pengusung SVG -->
+                                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="22" fill="#D1FAE5"/>
+                                    <line x1="10" y1="26" x2="38" y2="26" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="15" y="21" width="18" height="5" rx="2" fill="#10B981"/>
+                                </svg>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• <strong>1 Penyelamat:</strong> Tongkat manusia (<em>Human Crutch</em>), dukung di belakang (<em>Piggyback</em>), usungan bomba (<em>Fireman's Lift</em>) & heretan selimut.</li>
+                                <li>• <strong>2 Penyelamat:</strong> Dudukan dua tangan (<em>Two-Handed Seat</em>), dudukan empat tangan (<em>Four-Handed Seat</em>) & usungan kerusi.</li>
+                                <li>• <strong>3–4 Penyelamat / Pengusung:</strong> Menggunakan <em>Stretcher</em> atau papan tulang belakang (<em>Spinal Board</em>) bagi mangsa disyaki cedera tulang belakang/leher.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            10: {
+                badge: "TOPIK 10 • KELENGKAPAN BANTU MULA",
+                title: "Peti Pertolongan Cemas (First Aid Kit) Serta Alatan Di Dalamnya",
+                html: `
+                    <div class="space-y-4 text-xs">
+                        <!-- Banner SVG Peti Pertolongan Cemas -->
+                        <div class="bg-gradient-to-r from-rose-50 via-white to-emerald-50 p-4 rounded-xl border border-rose-200/80 flex flex-col sm:flex-row items-center gap-4">
+                            <svg viewBox="0 0 120 90" class="w-28 h-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M44 22V16C44 13.8 45.8 12 48 12H72C74.2 12 76 13.8 76 16V22" stroke="#991B1B" stroke-width="4"/>
+                                <rect x="16" y="22" width="88" height="58" rx="10" fill="#DC2626"/>
+                                <rect x="55" y="34" width="10" height="34" rx="2" fill="white"/>
+                                <rect x="43" y="46" width="34" height="10" rx="2" fill="white"/>
+                            </svg>
+                            <div class="text-slate-700 space-y-1">
+                                <h4 class="text-sm font-bold text-slate-900">Piawaian Kelengkapan Peti Pertolongan Cemas (DOSH / JKKP)</h4>
+                                <p>Peti pertolongan cemas hendaklah disimpan di tempat yang mudah dilihat, tidak berkunci, kering dan diperiksa secara berkala bagi memastikan tiada ubat atau bahan yang luput tarikh.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-rose-800 border-b border-rose-100 pb-1">1. Bahan Pembalut & Pelindung</h5>
+                                <ul class="space-y-1 text-slate-700">
+                                    <li>• <strong>Kain Kasa Steril (Gauze):</strong> Menutup & menyerap darah luka.</li>
+                                    <li>• <strong>Pembalut Gulung (Crepe/Roller):</strong> Mengikat balutan & menyokong terseliuh.</li>
+                                    <li>• <strong>Kain Anduh Tiga Segi:</strong> Membuat anduh lengan & balutan kepala.</li>
+                                    <li>• <strong>Plaster Luka (Adhesive):</strong> Luka kecil & melecet.</li>
+                                    <li>• <strong>Pita Pelekat Perubatan (Micropore):</strong> Melekatkan kasa.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-emerald-800 border-b border-emerald-100 pb-1">2. Larutan Antiseptik & Ubatan</h5>
+                                <ul class="space-y-1 text-slate-700">
+                                    <li>• <strong>Larutan Antiseptik (Povidone-Iodine):</strong> Membasmi kuman pada luka.</li>
+                                    <li>• <strong>Air Garam Steril (Normal Saline):</strong> Mencuci luka & membilas mata.</li>
+                                    <li>• <strong>Krim Antiseptik / Sapuan Melecur:</strong> Rawatan luka ringan & lecur.</li>
+                                    <li>• <strong>Minyak Angin / Balm / Losyen Calamine:</strong> Pening & kegatalan serangga.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-indigo-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-indigo-800 border-b border-indigo-100 pb-1">3. Peralatan Mekanikal & PPE</h5>
+                                <ul class="space-y-1 text-slate-700">
+                                    <li>• <strong>Sarung Tangan Pakai Buang:</strong> Perlindungan diri daripada cecair badan.</li>
+                                    <li>• <strong>Gunting Hujung Tumpul:</strong> Menggunting pembalut & pakaian mangsa.</li>
+                                    <li>• <strong>Penyepit (Forceps/Tweezers):</strong> Mengeluarkan serpihan kaca/kayu kecil.</li>
+                                    <li>• <strong>Pin Keselamatan (Safety Pins):</strong> Mengemaskan ikatan anduh.</li>
+                                    <li>• <strong>Pelitup Muka CPR (Pocket Mask):</strong> Bantuan pernafasan selamat.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-2xs space-y-1.5">
+                                <h5 class="font-bold text-amber-800 border-b border-amber-100 pb-1">4. Kelengkapan Tambahan</h5>
+                                <ul class="space-y-1 text-slate-700">
+                                    <li>• <strong>Pek Sejuk Segera (Cold Pack):</strong> Mengurangkan bengkak terseliuh/lebam.</li>
+                                    <li>• <strong>Termometer Digital:</strong> Mengukur suhu badan mangsa.</li>
+                                    <li>• <strong>Lampu Suluh Kecil:</strong> Memeriksa tindak balas anak mata & kawasan gelap.</li>
+                                    <li>• <strong>Buku Panduan & Senarai Semak:</strong> Rujukan prosedur & tarikh luput ubat.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        let currentInfographicTopic = 1;
+        let isInfographicExpanded = true;
+
+        // Fungsi memilih dan memaparkan topik infografik
+        function selectInfographicTopic(topicNum) {
+            if (!infographicTopics[topicNum]) return;
+            currentInfographicTopic = topicNum;
+
+            const topicData = infographicTopics[topicNum];
+            const contentArea = document.getElementById('infographic-content-area');
+            const counterEl = document.getElementById('topic-counter');
+
+            contentArea.innerHTML = `
+                <div class="space-y-3 modal-enter">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold tracking-wider uppercase">
+                            ${topicData.badge}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                            ${topicData.title}
+                        </h3>
+                    </div>
+                    ${topicData.html}
+                </div>
+            `;
+
+            if (counterEl) {
+                counterEl.textContent = `Topik ${topicNum} daripada 10`;
+            }
+
+            // Kemaskini gaya aktif pada butang pil navigasi
+            document.querySelectorAll('.info-pill').forEach(btn => {
+                const btnTopic = parseInt(btn.dataset.topic, 10);
+                if (btnTopic === topicNum) {
+                    btn.className = 'info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white shadow-2xs transition cursor-pointer';
+                } else {
+                    btn.className = 'info-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition cursor-pointer';
+                }
+            });
+
+            lucide.createIcons();
+        }
+
+        // Fungsi navigasi topik infografik (-1 untuk sebelumnya, +1 untuk seterusnya)
+        function navigateTopic(step) {
+            let nextTopic = currentInfographicTopic + step;
+            if (nextTopic < 1) nextTopic = 10;
+            if (nextTopic > 10) nextTopic = 1;
+            selectInfographicTopic(nextTopic);
+        }
+
+        // Fungsi sembunyi/papar badan infografik
+        function toggleInfographicBody() {
+            const bodyEl = document.getElementById('infographic-body');
+            const textEl = document.getElementById('toggle-infographic-text');
+            const iconEl = document.getElementById('toggle-infographic-icon');
+
+            isInfographicExpanded = !isInfographicExpanded;
+            if (isInfographicExpanded) {
+                bodyEl.classList.remove('hidden');
+                textEl.textContent = 'Sembunyi Nota';
+                iconEl.setAttribute('data-lucide', 'chevron-up');
+            } else {
+                bodyEl.classList.add('hidden');
+                textEl.textContent = 'Papar Nota';
+                iconEl.setAttribute('data-lucide', 'chevron-down');
+            }
+            lucide.createIcons();
+        }
+
+        // Inisialisasi paparan awal semasa halaman dimuatkan
+        document.addEventListener('DOMContentLoaded', () => {
+            selectInfographicTopic(1);
+            renderTable();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
