@@ -827,14 +827,19 @@
       
       <!-- Pengenalan Keagamaan -->
       <div class="bg-white rounded-xl shadow-md border border-stone-200 p-6">
-        <div class="flex items-center space-x-3 border-b border-stone-200 pb-4 mb-4">
-          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-moon"></i>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-200 pb-4 mb-4 gap-3">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg flex-shrink-0">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-stone-900">AMALAN AJARAN AGAMA ISLAM</h2>
+              <p class="text-xs text-stone-500">Teras Kepercayaan &amp; Amalan Fardhu Calon Pengakap Muslim</p>
+            </div>
           </div>
-          <div>
-            <h2 class="text-xl font-black text-stone-900">AMALAN AJARAN AGAMA ISLAM</h2>
-            <p class="text-xs text-stone-500">Teras Kepercayaan &amp; Amalan Fardhu Calon Pengakap Muslim</p>
-          </div>
+          <button onclick="openRefleksiModal('agama')" class="inline-flex items-center px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow transition w-fit no-print">
+            <i class="fa-solid fa-lightbulb mr-1.5 text-amber-300"></i> Refleksi Amalan Agama
+          </button>
         </div>
 
         <p class="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-lg border border-stone-200 mb-6">
@@ -936,10 +941,15 @@
     <section id="tab-ikatan" class="tab-content hidden space-y-6">
       
       <div class="bg-white rounded-xl shadow-md border border-stone-200 p-6">
-        <div class="border-b border-stone-200 pb-3 mb-6">
-          <span class="text-xs uppercase font-extrabold tracking-wider text-scout-red">KECEKAPAN ILMU PENGAKAP</span>
-          <h2 class="text-xl font-black text-stone-900 mt-1">SIMPULAN DAN IKATAN ASAS</h2>
-          <p class="text-xs text-stone-500">Kemahiran asas tali-temali yang diuji dan disahkan dalam silibus Keahlian Kelana</p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-200 pb-3 mb-6 gap-3">
+          <div>
+            <span class="text-xs uppercase font-extrabold tracking-wider text-scout-red">KECEKAPAN ILMU PENGAKAP</span>
+            <h2 class="text-xl font-black text-stone-900 mt-1">SIMPULAN DAN IKATAN ASAS</h2>
+            <p class="text-xs text-stone-500">Kemahiran asas tali-temali yang diuji dan disahkan dalam silibus Keahlian Kelana</p>
+          </div>
+          <button onclick="openRefleksiModal('ikatan')" class="inline-flex items-center px-3.5 py-2 bg-scout-red hover:bg-red-900 text-white text-xs font-bold rounded-lg shadow transition w-fit no-print">
+            <i class="fa-solid fa-lightbulb mr-1.5 text-amber-300"></i> Refleksi Simpulan &amp; Ikatan
+          </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1210,8 +1220,115 @@
     </div>
   </div>
 
+  <!-- Modal Refleksi Interaktif (Pendidikan Agama & Simpulan/Ikatan) -->
+  <div id="modalRefleksi" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-stone-200 animate-fade-in">
+      <div id="refleksiHeader" class="bg-gradient-to-r from-emerald-800 to-emerald-950 p-5 text-white flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-amber-300 text-base">
+            <i id="refleksiIcon" class="fa-solid fa-mosque"></i>
+          </div>
+          <div>
+            <span id="refleksiBadge" class="text-[10px] uppercase font-bold tracking-widest text-amber-300 block">REFLEKSI CALON KELANA</span>
+            <h3 id="refleksiTitle" class="font-bold text-base leading-snug">Refleksi Amalan Ajaran Agama Islam</h3>
+          </div>
+        </div>
+        <button onclick="closeRefleksiModal()" class="text-white/70 hover:text-white text-xl transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs text-stone-700 leading-relaxed max-h-[70vh] overflow-y-auto" id="refleksiBody">
+        <!-- Kandungan dijana secara dinamik oleh JavaScript -->
+      </div>
+
+      <div class="bg-stone-50 px-6 py-3.5 border-t border-stone-200 flex justify-between items-center">
+        <span class="text-[11px] text-stone-500 italic">Nur Fikriyah binti Zulkifli (18DCS24F1025)</span>
+        <button onclick="closeRefleksiModal()" class="px-4 py-2 bg-stone-800 hover:bg-stone-900 text-white rounded-lg text-xs font-semibold transition">
+          Tutup Refleksi
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript Logik Interaktif -->
   <script>
+    const refleksiData = {
+      agama: {
+        badge: 'KOMPONEN 4.0 • KEROHANIAN',
+        title: 'Refleksi Amalan Ajaran Agama Islam',
+        icon: 'fa-mosque',
+        headerClass: 'bg-gradient-to-r from-emerald-800 to-teal-900',
+        content: `
+          <div class="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200">
+            <h4 class="font-bold text-emerald-950 text-sm mb-1.5 flex items-center">
+              <i class="fa-solid fa-heart text-emerald-700 mr-2"></i> Penghayatan Persetiaan Pertama
+            </h4>
+            <p class="text-stone-700">
+              Melalui modul Amalan Ajaran Agama Islam, saya lebih menghayati ikrar pertama Persetiaan Pengakap iaitu <strong>"Taat kepada Tuhan"</strong>. Pemahaman terhadap 6 Rukun Iman dan 5 Rukun Islam bukan sekadar teori untuk lulus ujian lencana, tetapi menjadi panduan akhlak dan benteng jati diri sebagai seorang siswi Muslimah dalam pergerakan Pengakap Kelana.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-stone-900 text-sm">Nilai &amp; Pengajaran Utama:</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-stone-600">
+              <li><strong>Disiplin Ibadah:</strong> Menjaga solat fardhu lima waktu dan berpuasa mendidik saya untuk mengurus masa dengan lebih sistematik terutamanya ketika menyertai perkhemahan atau aktiviti lasak.</li>
+              <li><strong>Keprihatinan Sosial (Zakat &amp; 8 Asnaf):</strong> Memahami agihan zakat kepada 8 golongan asnaf membuka mata saya tentang kepentingan membantu golongan memerlukan, selari dengan cogan kata Kelana iaitu <em>"BERKHIDMAT"</em>.</li>
+              <li><strong>Kesabaran &amp; Reda:</strong> Konsep beriman kepada Qada' dan Qadar melatih saya untuk sentiasa tabah hati dan bersangka baik dalam menghadapi cabaran tugasan berkumpulan.</li>
+            </ul>
+          </div>
+        `
+      },
+      ikatan: {
+        badge: 'KOMPONEN 5.0 • KEMAHIRAN PERINTIS',
+        title: 'Refleksi Kemahiran Simpulan & Ikatan Asas',
+        icon: 'fa-knot',
+        headerClass: 'bg-gradient-to-r from-red-900 to-amber-900',
+        content: `
+          <div class="p-4 bg-amber-50/80 rounded-xl border border-amber-200">
+            <h4 class="font-bold text-amber-950 text-sm mb-1.5 flex items-center">
+              <i class="fa-solid fa-hands-holding-circle text-scout-red mr-2"></i> Ketelitian &amp; Keselamatan dalam Praktikal
+            </h4>
+            <p class="text-stone-700">
+              Menguasai lima simpulan dan ikatan asas (<em>Buku Sila, Bunga Geti, Simpul Manuk, Lilit Dua Simpul</em>, dan <em>Ikatan Seraya</em>) mengajar saya bahawa setiap ikatan mempunyai fungsi khusus yang tidak boleh diambil mudah kerana ia berkait rapat dengan aspek keselamatan di lapangan.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-stone-900 text-sm">Pengalaman &amp; Aplikasi Pembelajaran:</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-stone-600">
+              <li><strong>Ketepatan Teknik:</strong> Pada awalnya saya perlu berlatih berulang kali bagi membezakan arah pusingan tali antara <em>Buku Sila</em> dan <em>Bunga Geti</em> agar ikatan tidak terlucut apabila ditarik.</li>
+              <li><strong>Asas Projek Perintis (Pioneering):</strong> Latihan memulakan dan mematikan <em>Ikatan Seraya</em> menggunakan <em>Simpul Manuk</em> membina keyakinan saya untuk terlibat dalam pembinaan gajet dan struktur perkhemahan yang kukuh.</li>
+              <li><strong>Kesiapsiagaan Bantu Mula:</strong> Kemahiran membuat ikatan <em>Buku Sila</em> yang kemas dan mudah dibuka semula amat berguna apabila mengikat kain anduh semasa simulasi pertolongan cemas.</li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    function openRefleksiModal(type) {
+      const data = refleksiData[type];
+      if (!data) return;
+
+      const modal = document.getElementById('modalRefleksi');
+      const header = document.getElementById('refleksiHeader');
+      document.getElementById('refleksiBadge').textContent = data.badge;
+      document.getElementById('refleksiTitle').textContent = data.title;
+      document.getElementById('refleksiIcon').className = 'fa-solid ' + data.icon;
+      document.getElementById('refleksiBody').innerHTML = data.content;
+
+      header.className = data.headerClass + ' p-5 text-white flex justify-between items-center';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRefleksiModal() {
+      const modal = document.getElementById('modalRefleksi');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
     function switchTab(targetTabId) {
       // Sembunyikan semua tab
       const tabContents = document.querySelectorAll('.tab-content');
