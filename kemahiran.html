@@ -749,6 +749,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <th class="py-4 px-5">Lokasi Tapak Perkhemahan</th>
                 <th class="py-4 px-5 text-center">Tempoh Hari</th>
                 <th class="py-4 px-5 text-center">Bilangan Malam</th>
+                <th class="py-4 px-5 text-center">Refleksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
@@ -765,6 +766,11 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <td class="py-4 px-5 text-center whitespace-nowrap">
                   <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">3 Malam</span>
                 </td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <button onclick="openCampRefleksi(0)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-900 text-purple-900 hover:text-white border border-purple-200 text-xs font-bold transition shadow-sm">
+                    <i class="fa-solid fa-comment-dots"></i> Refleksi
+                  </button>
+                </td>
               </tr>
 
               <!-- Item 2 -->
@@ -779,6 +785,11 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <td class="py-4 px-5 text-center whitespace-nowrap">6 Hari</td>
                 <td class="py-4 px-5 text-center whitespace-nowrap">
                   <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-xs">5 Malam</span>
+                </td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <button onclick="openCampRefleksi(1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-900 hover:text-white border border-amber-200 text-xs font-bold transition shadow-sm">
+                    <i class="fa-solid fa-comment-dots"></i> Refleksi
+                  </button>
                 </td>
               </tr>
 
@@ -795,6 +806,11 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <td class="py-4 px-5 text-center whitespace-nowrap">
                   <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">2 Malam</span>
                 </td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <button onclick="openCampRefleksi(2)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-900 text-purple-900 hover:text-white border border-purple-200 text-xs font-bold transition shadow-sm">
+                    <i class="fa-solid fa-comment-dots"></i> Refleksi
+                  </button>
+                </td>
               </tr>
 
               <!-- Item 4 -->
@@ -810,6 +826,11 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <td class="py-4 px-5 text-center whitespace-nowrap">
                   <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full text-xs">2 Malam</span>
                 </td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <button onclick="openCampRefleksi(3)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-900 text-purple-900 hover:text-white border border-purple-200 text-xs font-bold transition shadow-sm">
+                    <i class="fa-solid fa-comment-dots"></i> Refleksi
+                  </button>
+                </td>
               </tr>
             </tbody>
             <tfoot class="bg-slate-100/80 text-slate-900 font-bold text-xs sm:text-sm border-t-2 border-slate-300">
@@ -818,14 +839,19 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 <td class="py-4 px-5 text-center text-emerald-800 text-sm font-black whitespace-nowrap">
                   <span class="bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl shadow-sm">12 Malam</span>
                 </td>
+                <td class="py-4 px-5 text-center whitespace-nowrap">
+                  <button onclick="openModal('modal-refleksi-umum')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-purple-900 text-white text-xs font-bold transition shadow-sm">
+                    <i class="fa-solid fa-book-open-reader text-amber-300"></i> Rumusan Umum
+                  </button>
+                </td>
               </tr>
             </tfoot>
           </table>
         </div>
-        <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500">
+        <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-circle-info text-purple-600"></i>
-            <span>Kelayakan perkhemahan telah diverifikasi dan melepasi tanda aras minimum 10 malam.</span>
+            <span>Klik butang <strong>Refleksi</strong> pada setiap baris untuk paparan laporan pengalaman aktiviti, atau <strong>Rumusan Umum</strong> untuk kesimpulan keseluruhan 12 malam.</span>
           </div>
           <span class="font-semibold text-slate-700">Persekutuan Pengakap Malaysia (Kelanasiswa PTSS)</span>
         </div>
@@ -1273,7 +1299,156 @@ document.getElementById('noteForm').addEventListener('submit', function() {
     </div>
   </div>
 
+  <!-- MODAL POP-UP REFLEKSI INDIVIDU AKTIVITI BERKHEMAH -->
+  <div id="modal-camp-refleksi" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 border border-slate-200">
+      <div class="flex justify-between items-start border-b border-slate-200 pb-4 mb-5 gap-3">
+        <div>
+          <span id="camp-modal-badge" class="text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">Aktiviti 01</span>
+          <h3 id="camp-modal-title" class="text-lg sm:text-xl font-bold font-display text-slate-900 mt-1.5">Tajuk Aktiviti</h3>
+          <p id="camp-modal-meta" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button onclick="closeModal('modal-camp-refleksi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center text-lg font-bold transition shrink-0">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-purple-700"></i> Ringkasan Pelaksanaan & Peranan
+          </h4>
+          <p id="camp-modal-summary"></p>
+        </div>
+
+        <div class="bg-purple-50/70 p-4 rounded-2xl border border-purple-200">
+          <h4 class="font-bold text-purple-950 uppercase text-xs tracking-wider mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i> Refleksi Kendiri Calon
+          </h4>
+          <p id="camp-modal-reflection"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btn-prev-camp" onclick="navigateCampRefleksi(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+          </button>
+          <button id="btn-next-camp" onclick="navigateCampRefleksi(1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+            Seterusnya <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <button onclick="closeModal('modal-camp-refleksi')" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POP-UP REFLEKSI & KESIMPULAN UMUM AKTIVITI BERKHEMAH -->
+  <div id="modal-refleksi-umum" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 border border-slate-200">
+      <div class="flex justify-between items-start border-b border-slate-200 pb-4 mb-5">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Rumusan 12 Malam Perkhemahan</span>
+          <h3 class="text-xl font-bold font-display text-slate-900 mt-1">Refleksi & Kesimpulan Umum Aktiviti Berkhemah</h3>
+        </div>
+        <button onclick="closeModal('modal-refleksi-umum')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center text-lg font-bold transition">&times;</button>
+      </div>
+
+      <div class="space-y-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-purple-50/60 p-5 rounded-2xl border border-purple-200 space-y-2.5">
+          <h4 class="font-bold text-purple-950 uppercase text-xs tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-compass-drafting text-purple-700"></i> 1. Refleksi Umum Aktiviti Berkhemah
+          </h4>
+          <p>
+            Penyertaan dalam empat siri perkhemahan utama iaitu <strong>Malaysian Polytechnic Rivers Challenge (MaIPRO) 2024</strong>, <strong>MaIPRO 2025</strong>, serta <strong>Kursus Kemahiran Kelana Sesi 2: 2025/2026</strong> dan <strong>Sesi 1: 2026/2027</strong> dengan jumlah keseluruhan <strong>12 malam</strong> telah memberikan pengalaman pembelajaran lapangan yang holistik.
+          </p>
+          <p>
+            Melalui pengalaman di tapak perkhemahan, saya menyedari bahawa kejayaan sesuatu program bermula daripada perancangan awal kuartermaster yang teliti, pengurusan masa, kerja berpasukan, serta komunikasi berkesan. Peralihan peranan daripada peserta cabaran kepada urus setia, juri penilai projek perintis dan fasilitator pertolongan cemas turut mematangkan keupayaan kepimpinan serta kesedaran terhadap pemuliharaan alam sekitar.
+          </p>
+        </div>
+
+        <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200 space-y-2.5">
+          <h4 class="font-bold text-emerald-950 uppercase text-xs tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-award text-emerald-700"></i> 2. Kesimpulan Umum
+          </h4>
+          <p>
+            Secara keseluruhannya, penglibatan aktif dalam kesemua aktiviti perkhemahan sepanjang melengkapkan <strong>Lencana Kemahiran Pengakap Kelana</strong> telah membentuk jati diri saya menjadi seorang ahli Kelanasiswa yang berdikari, berdisiplin, dan berdaya tahan tinggi.
+          </p>
+          <p>
+            Segala ilmu dan kemahiran yang ditimba sepanjang <strong>12 malam</strong> ini bukan sahaja memenuhi syarat Skim Latihan Pengakap Kelana Persekutuan Pengakap Malaysia, malah menjadi bekalan berharga untuk terus berbakti kepada masyarakat selaras dengan cogan kata Pengakap Kelana, <strong>"BERKHIDMAT"</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal('modal-refleksi-umum')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const campReflectionsData = [
+      {
+        badge: "Aktiviti 01 • 4 Hari 3 Malam",
+        title: "Malaysian Polytechnic Rivers Challenge (MaIPRO) 2024",
+        meta: "11 – 14 Oktober 2024 • Politeknik Sultan Salahuddin Abdul Aziz Shah (PSA), Selangor",
+        summary: "Menyertai 8 modul cabaran utama peringkat kebangsaan bersama kontinjen 5 peserta PTSS merangkumi Glamping Camp Site, Diorama, Pertolongan Cemas, Pemadaman Kebakaran, Orienteering, Backwoods Cooking, Malam Kebudayaan Bertemakan Borneo serta Aktiviti Khidmat Masyarakat.",
+        reflection: "Melalui lapan aktiviti utama yang dijalankan, saya berpeluang mengaplikasikan kemahiran pengurusan tapak perkhemahan, pertolongan cemas, pemadaman kebakaran, orienteering dan masakan rimba secara praktikal. Program ini menyedarkan saya bahawa kejayaan sesuatu cabaran memerlukan komunikasi berkesan, disiplin, toleransi serta kerjasama erat sesama ahli kontinjen dalam menghadapi pelbagai keadaan cuaca."
+      },
+      {
+        badge: "Aktiviti 02 • 6 Hari 5 Malam • 🏆 Juara Keseluruhan",
+        title: "Malaysian Polytechnic Rivers Challenge (MaIPRO) 2025",
+        meta: "30 Mei – 4 Jun 2025 • PTSS Perlis & Politeknik Port Dickson, Negeri Sembilan",
+        summary: "Bertemakan pemuliharaan lautan melalui The Ocean Challenge Badge (YUNGA) bersama 8 peserta PTSS. Kontinjen PTSS berjaya merangkul kejuaraan Kategori The Ocean is Life, Campsite Terbaik serta dinobatkan sebagai Juara Keseluruhan MaIPRO 2025.",
+        reflection: "Penglibatan dalam persediaan prop, makanan dan penghasilan diorama bertemakan isu lautan meningkatkan kreativiti serta kesedaran saya terhadap ancaman ekosistem marin. Kejayaan merangkul Juara Keseluruhan membuktikan bahawa persediaan awal yang terancang, pengurusan masa dan komitmen berpasukan merupakan kunci utama kecemerlangan."
+      },
+      {
+        badge: "Aktiviti 03 • 3 Hari 2 Malam",
+        title: "Kursus Kemahiran Kelana Sesi 2: 2025/2026",
+        meta: "27 – 29 Mac 2026 • Pusat Islam, Politeknik Tuanku Syed Sirajuddin (PTSS)",
+        summary: "Bertugas sebagai Ahli Jawatankuasa Urus Setia bagi menguruskan pendaftaran 25 orang peserta, penyelarasan aktiviti mengikut jadual serta penyediaan makan dan minum barisan jurulatih dan urus setia sepanjang kursus.",
+        reflection: "Tugasan mengurus pendaftaran, menyelaraskan aktiviti serta menyediakan makan minum urus setia memupuk sikap bertanggungjawab, berdisiplin dan menepati masa. Pengalaman berada di sebalik tabir penganjuran melatih kemahiran komunikasi, ketelitian merancang keperluan serta kecekapan menyelesaikan masalah secara berpasukan."
+      },
+      {
+        badge: "Aktiviti 04 • 3 Hari 2 Malam",
+        title: "Kursus Kemahiran Kelana Sesi 1: 2026/2027",
+        meta: "18 – 20 September 2026 • Pusat Islam & Dataran PTSS, Arau, Perlis",
+        summary: "Menggalas tiga tanggungjawab utama bagi kursus melibatkan 60 orang peserta iaitu sebagai AJK Fotografi & Dokumentasi, Juri Penilai Model Projek Perintis serta AJK Fasilitator Slot Pertolongan Cemas.",
+        reflection: "Memegang peranan sebagai JK Fotografi, juri Model Projek Perintis dan fasilitator Pertolongan Cemas mengajar saya membuat penilaian secara adil dan objektif berdasarkan kriteria yang ditetapkan. Tugas ini turut memperkukuh kemahiran pemerhatian, keyakinan diri serta kesedaran tentang kepentingan dokumentasi dan keselamatan semasa aktiviti lapangan."
+      }
+    ];
+
+    let currentCampIndex = 0;
+
+    function openCampRefleksi(index) {
+      currentCampIndex = index;
+      const item = campReflectionsData[index];
+      if (!item) return;
+
+      document.getElementById('camp-modal-badge').textContent = item.badge;
+      document.getElementById('camp-modal-title').textContent = item.title;
+      document.getElementById('camp-modal-meta').textContent = item.meta;
+      document.getElementById('camp-modal-summary').textContent = item.summary;
+      document.getElementById('camp-modal-reflection').textContent = item.reflection;
+
+      const prevBtn = document.getElementById('btn-prev-camp');
+      const nextBtn = document.getElementById('btn-next-camp');
+      prevBtn.disabled = index === 0;
+      prevBtn.classList.toggle('opacity-40', index === 0);
+      prevBtn.classList.toggle('cursor-not-allowed', index === 0);
+
+      nextBtn.disabled = index === campReflectionsData.length - 1;
+      nextBtn.classList.toggle('opacity-40', index === campReflectionsData.length - 1);
+      nextBtn.classList.toggle('cursor-not-allowed', index === campReflectionsData.length - 1);
+
+      openModal('modal-camp-refleksi');
+    }
+
+    function navigateCampRefleksi(step) {
+      const nextIndex = currentCampIndex + step;
+      if (nextIndex >= 0 && nextIndex < campReflectionsData.length) {
+        openCampRefleksi(nextIndex);
+      }
+    }
+
     function switchInfographic(panelId, clickedBtn) {
       // Hide all infographic panels
       document.querySelectorAll('.info-panel').forEach(panel => {
