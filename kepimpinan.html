@@ -315,7 +315,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
               <td class="py-4 px-4 text-center font-bold text-slate-500">1.</td>
               <td class="py-4 px-4">
                 <div class="font-bold text-slate-900">Menghadiri Program Pengurusan Organisasi Peringkat Negeri Perlis</div>
-                <div class="text-xs text-slate-500 mt-0.5">Program intensif kepimpinan di ClubRock, Gua Kelam</div>
+                <div class="text-xs text-slate-500 mt-0.5">Program intensif kepimpinan di ClubRock, Gua Kelam (30 Jam)</div>
               </td>
               <td class="py-4 px-4 text-center">
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">2026</span>
@@ -324,9 +324,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 Jabatan Belia dan Sukan Negeri Perlis (JBSN)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <button onclick="openModal('modal-jbsn')" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg border border-brand-200 transition-colors">
-                  <i class="fa-solid fa-file-certificate mr-1"></i> Sijil
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(1)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <button onclick="openModal('modal-jbsn')" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1.5 rounded-lg border border-brand-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-file-certificate mr-1"></i> Sijil
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -335,7 +340,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
               <td class="py-4 px-4 text-center font-bold text-slate-500">2.</td>
               <td class="py-4 px-4">
                 <div class="font-bold text-slate-900">Menerima Anugerah Remaja Perdana Rakan Muda (ARPRM) - Peringkat Perak</div>
-                <div class="text-xs text-slate-500 mt-0.5">Pengiktirafan The Duke of Edinburgh's International Award</div>
+                <div class="text-xs text-slate-500 mt-0.5">Pengiktirafan The Duke of Edinburgh's International Award (No. Siri: 006518)</div>
               </td>
               <td class="py-4 px-4 text-center">
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 border border-slate-300">2026</span>
@@ -344,9 +349,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 Kementerian Belia dan Sukan Malaysia (KBS)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <button onclick="openModal('modal-silver')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg border border-slate-300 transition-colors">
-                  <i class="fa-solid fa-medal mr-1 text-slate-400"></i> Rekod
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(2)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <button onclick="openModal('modal-silver')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-300 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-medal mr-1 text-slate-400"></i> Rekod
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -364,9 +374,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 Kementerian Belia dan Sukan Malaysia (KBS)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <button onclick="openModal('modal-bronze')" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors">
-                  <i class="fa-solid fa-award mr-1 text-amber-600"></i> Sijil
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(3)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <button onclick="openModal('modal-bronze')" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-award mr-1 text-amber-600"></i> Sijil
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -384,9 +399,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 Politeknik Tuanku Syed Sirajuddin (PTSS)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <button onclick="openModal('modal-watikah')" class="text-xs font-semibold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg border border-purple-200 transition-colors">
-                  <i class="fa-solid fa-scroll mr-1"></i> Watikah
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(4)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <button onclick="openModal('modal-watikah')" class="text-xs font-semibold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1.5 rounded-lg border border-purple-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-scroll mr-1"></i> Watikah
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -395,7 +415,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
               <td class="py-4 px-4 text-center font-bold text-slate-500">5.</td>
               <td class="py-4 px-4">
                 <div class="font-bold text-slate-900">Jawatankuasa Kursus Pertolongan Cemas Pengakap Kelana</div>
-                <div class="text-xs text-slate-500 mt-0.5">Peranan: Jawatankuasa Pengurusan Tempat (Kolaborasi JPAM & SDG 3)</div>
+                <div class="text-xs text-slate-500 mt-0.5">Peranan: Jawatankuasa Pengurusan Tempat (5 Jam • Kolaborasi JPAM & SDG 3)</div>
               </td>
               <td class="py-4 px-4 text-center">
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">2026</span>
@@ -404,9 +424,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 KLKM PTSS & JPAM (19 Sept 2026)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <a href="#projek-cemas" class="text-xs font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-lg border border-sky-200 transition-colors">
-                  <i class="fa-solid fa-notes-medical mr-1"></i> Kertas Kerja
-                </a>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(5)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <a href="#projek-cemas" class="text-xs font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-2.5 py-1.5 rounded-lg border border-sky-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-notes-medical mr-1"></i> Kertas Kerja
+                  </a>
+                </div>
               </td>
             </tr>
 
@@ -415,7 +440,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
               <td class="py-4 px-4 text-center font-bold text-slate-500">6.</td>
               <td class="py-4 px-4">
                 <div class="font-bold text-slate-900">Jawatankuasa Program Ekspedisi Mendaki & Rekreasi Alam Bukit Tok Dun</div>
-                <div class="text-xs text-slate-500 mt-0.5">Peranan: Jawatankuasa Keselamatan & Kebajikan (SDG 3, 4, 13, 15)</div>
+                <div class="text-xs text-slate-500 mt-0.5">Peranan: Jawatankuasa Keselamatan & Kebajikan (8 Jam • SDG 3, 4, 13, 15)</div>
               </td>
               <td class="py-4 px-4 text-center">
                 <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-amber-50 text-amber-700 border border-amber-200">2025</span>
@@ -424,9 +449,14 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 SPKD KLKM PTSS (11 Okt 2025)
               </td>
               <td class="py-4 px-4 text-center no-print">
-                <a href="#projek-mendaki" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 transition-colors">
-                  <i class="fa-solid fa-mountain mr-1"></i> Kertas Kerja
-                </a>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                  <button onclick="openRefleksiModal(6)" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i> Refleksi
+                  </button>
+                  <a href="#projek-mendaki" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg border border-emerald-200 transition-colors whitespace-nowrap">
+                    <i class="fa-solid fa-mountain mr-1"></i> Kertas Kerja
+                  </a>
+                </div>
               </td>
             </tr>
 
@@ -477,11 +507,13 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 JK Pengurusan Tempat
               </span>
             </div>
-            <div class="sm:border-l sm:border-white/20 sm:pl-4">
-              <span class="block text-[10px] uppercase text-sky-200 tracking-wider font-semibold">Status Kelulusan</span>
+            <div class="sm:border-l sm:border-white/20 sm:pl-4 flex flex-col gap-1.5">
               <span class="text-xs font-bold text-emerald-300 flex items-center gap-1">
                 <i class="fa-solid fa-signature"></i> Diluluskan Pengarah PTSS
               </span>
+              <button onclick="openRefleksiModal(5)" class="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg shadow transition-colors flex items-center gap-1.5 w-fit">
+                <i class="fa-solid fa-book-open"></i> Kesimpulan & Refleksi
+              </button>
             </div>
           </div>
         </div>
@@ -632,11 +664,13 @@ document.getElementById('noteForm').addEventListener('submit', function() {
                 JK Keselamatan & Kebajikan
               </span>
             </div>
-            <div class="sm:border-l sm:border-white/20 sm:pl-4">
-              <span class="block text-[10px] uppercase text-emerald-200 tracking-wider font-semibold">Kelulusan Akademik</span>
+            <div class="sm:border-l sm:border-white/20 sm:pl-4 flex flex-col gap-1.5">
               <span class="text-xs font-bold text-emerald-300 flex items-center gap-1">
                 <i class="fa-solid fa-signature"></i> Diluluskan TPA PTSS
               </span>
+              <button onclick="openRefleksiModal(6)" class="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg shadow transition-colors flex items-center gap-1.5 w-fit">
+                <i class="fa-solid fa-book-open"></i> Kesimpulan & Refleksi
+              </button>
             </div>
           </div>
         </div>
@@ -968,8 +1002,189 @@ document.getElementById('noteForm').addEventListener('submit', function() {
     </div>
 </div>
 
+<!-- Modal 5: Pop-up Dinamik Kesimpulan & Refleksi Setiap Aktiviti -->
+<div id="modal-refleksi" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 my-8 transform transition-all">
+    <!-- Header -->
+    <div id="ref-header" class="bg-gradient-to-r from-emerald-900 to-slate-900 text-white px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
+        <div>
+          <span id="ref-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Aktiviti Bil. 1</span>
+          <h3 class="text-base font-bold leading-tight">Kesimpulan & Refleksi Diri</h3>
+        </div>
+      </div>
+      <button onclick="closeModal('modal-refleksi')" class="text-white/80 hover:text-white text-xl w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Body Content -->
+    <div class="p-6 sm:p-7 space-y-5 max-h-[75vh] overflow-y-auto custom-scrollbar">
+      <!-- Maklumat Aktiviti -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+        <h4 id="ref-title" class="font-bold text-slate-900 text-base sm:text-lg mb-2 font-serif">Tajuk Aktiviti</h4>
+        <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+            <i class="fa-regular fa-calendar text-brand-700"></i> <span id="ref-date">-</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+            <i class="fa-solid fa-location-dot text-brand-700"></i> <span id="ref-place">-</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+            <i class="fa-regular fa-clock text-brand-700"></i> <span id="ref-hours">-</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Ringkasan / Kesimpulan -->
+      <div class="space-y-2">
+        <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-emerald-600"></i> Ringkasan & Kesimpulan Program
+        </h5>
+        <div class="bg-emerald-50/50 border-l-4 border-emerald-600 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed" id="ref-summary">
+          -
+        </div>
+      </div>
+
+      <!-- Refleksi Diri -->
+      <div class="space-y-2">
+        <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-2">
+          <i class="fa-solid fa-user-pen text-amber-600"></i> Refleksi Diri Pengakap Kelana
+        </h5>
+        <div class="bg-amber-50/60 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed" id="ref-reflection">
+          -
+        </div>
+      </div>
+
+      <!-- Pengesahan -->
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span>Disahkan oleh: <strong id="ref-verifier" class="text-slate-700">-</strong></span>
+        <span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Rekod Sah</span>
+      </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div class="bg-slate-100 px-6 py-3.5 flex items-center justify-between border-t border-slate-200">
+      <div class="flex items-center gap-2">
+        <button id="ref-prev-btn" onclick="navigateRefleksi(-1)" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition-colors">
+          <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+        </button>
+        <button id="ref-next-btn" onclick="navigateRefleksi(1)" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition-colors">
+          Seterusnya <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+      <button onclick="closeModal('modal-refleksi')" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg">
+        Tutup
+      </button>
+    </div>
+  </div>
+</div>
+
   <!-- JAVASCRIPT DATA AND INTERACTION LOGIC -->
   <script>
+    // Data Kesimpulan & Refleksi Diri bagi 6 Aktiviti Lencana Kepimpinan (Sumber: Done Laporan Kepimpinan.pdf)
+    const refleksiData = {
+      1: {
+        bil: "Aktiviti Bil. 1 • Tahun 2026",
+        title: "Program Pengurusan Organisasi Peringkat Negeri Perlis Anjuran Jabatan Belia dan Sukan Negeri Perlis",
+        date: "31 Julai – 2 Ogos 2026",
+        place: "ClubRock, Gua Kelam, Perlis",
+        hours: "30 Jam",
+        summary: "Menghadiri Program Pengurusan Organisasi Peringkat Negeri Perlis Tahun 2026 anjuran Jabatan Belia dan Sukan Negeri Perlis. Program ini memberikan pendedahan berkaitan aspek pengurusan organisasi, termasuk perancangan aktiviti, pentadbiran, pembahagian tugas dan tanggungjawab ahli. Kesimpulannya, peserta berpeluang menambah pengetahuan serta memahami kaedah pengurusan organisasi yang lebih teratur, sistematik dan berkesan.",
+        reflection: "Melalui penyertaan dalam program ini, saya memperoleh pengetahuan baharu mengenai kepentingan pengurusan organisasi yang sistematik. Saya juga dapat memahami bahawa setiap ahli memainkan peranan penting dalam memastikan sesebuah organisasi dapat berfungsi dengan baik. Selain itu, program ini meningkatkan kesedaran saya tentang kepentingan komunikasi, kerjasama dan tanggungjawab dalam melaksanakan sesuatu tugasan. Pengetahuan yang diperoleh boleh dijadikan panduan untuk penglibatan dalam organisasi dan program pada masa akan datang.",
+        verifier: "Laila Binti Musa C.A (M) — Penolong Pesuruhjaya Daerah KSM PTSS"
+      },
+      2: {
+        bil: "Aktiviti Bil. 2 • Tahun 2026",
+        title: "Anugerah Remaja Perdana Rakan Muda (ARPRM) - Peringkat Perak",
+        date: "November 2026",
+        place: "Kementerian Belia dan Sukan Malaysia (KBS)",
+        hours: "Pengiktirafan Kebangsaan (No. Siri: 006518)",
+        summary: "Menerima pengiktirafan Anugerah Remaja Perdana Rakan Muda (The Duke of Edinburgh's International Award) Peringkat Perak daripada Ketua Pengarah Jabatan Belia dan Sukan Negara, Kementerian Belia dan Sukan Malaysia. Pencapaian ini menyimpulkan kesinambungan komitmen berterusan calon dalam komponen khidmat masyarakat, kemahiran, rekreasi fizikal dan penjelajahan lasak.",
+        reflection: "Pencapaian ke peringkat Perak membuktikan bahawa disiplin, ketekunan dan pengurusan masa yang konsisten amat penting dalam memenuhi kriteria anugerah bertaraf antarabangsa. Pengalaman melengkapkan tahap ini mengukuhkan lagi jati diri saya sebagai pemimpin belia yang berdaya saing, berdaya tahan serta sentiasa bersedia menyumbang bakti kepada masyarakat.",
+        verifier: "Azura Binti Abidin — Ketua Pengarah JBSN / Pengerusi Badan Berkuasa Anugerah Kebangsaan"
+      },
+      3: {
+        bil: "Aktiviti Bil. 3 • Tahun 2025",
+        title: "Anugerah Remaja Perdana Rakan Muda (ARPRM) - Peringkat Gangsa",
+        date: "Oktober 2025",
+        place: "Kementerian Belia dan Sukan Malaysia (KBS)",
+        hours: "Pengiktirafan Kebangsaan",
+        summary: "Diiktiraf dengan Anugerah Remaja Perdana Rakan Muda (The Duke of Edinburgh's International Award) Peringkat Gangsa oleh Kementerian Belia dan Sukan Malaysia. Pengiktirafan ini menjadi asas kukuh pembangunan sahsiah, kepimpinan diri dan penglibatan aktif dalam aktiviti kokurikulum serta kesukarelawanan belia.",
+        reflection: "Memperoleh Anugerah Gangsa merupakan titik permulaan yang bermakna dalam membentuk keyakinan diri dan semangat berdikari. Saya belajar untuk menetapkan matlamat peribadi, mengimbangi komitmen akademik dan kokurikulum, serta menghargai nilai kerja berpasukan dalam setiap tugasan yang diamanahkan.",
+        verifier: "Azura Binti Abidin — Ketua Pengarah JBSN / Pengerusi Badan Berkuasa Anugerah Kebangsaan"
+      },
+      4: {
+        bil: "Aktiviti Bil. 4 • Sesi 2024/2025",
+        title: "Exco Pentadbiran Sekretariat Pengakap Kelana Daerah (SPKD) PTSS",
+        date: "Sesi I 2024/2025 hingga Sesi II 2024/2025",
+        place: "Politeknik Tuanku Syed Sirajuddin (PTSS), Arau, Perlis",
+        hours: "2 Sesi Pengajian (Watikah Rasmi)",
+        summary: "Dilantik secara rasmi melalui Watikah Pelantikan sebagai Exco Pentadbiran, Sekretariat Pengakap Kelana Daerah, Kelanasiswa Malaysia PTSS. Peranan ini merangkumi pengurusan rekod keahlian, dokumentasi rasmi, penyelarasan mesyuarat serta sokongan tadbir urus sekretariat di peringkat institusi.",
+        reflection: "Memegang amanah sebagai Exco Pentadbiran melatih saya menjadi lebih teliti, sistematik dan beretika dalam menguruskan dokumen serta hal ehwal sekretariat. Pengalaman berurusan dengan pihak pengurusan politeknik dan ahli kelanasiswa telah mematangkan kemahiran komunikasi profesional serta keupayaan kepimpinan organisasi saya.",
+        verifier: "Farihan Elyana Binti Zahari — Pesuruhjaya Pengakap Daerah KSM PTSS"
+      },
+      5: {
+        bil: "Aktiviti Bil. 5 • Tahun 2026",
+        title: "Jawatankuasa Kursus Pertolongan Cemas Pengakap Kelana II",
+        date: "19 September 2026",
+        place: "Pusat Islam, Politeknik Tuanku Syed Sirajuddin",
+        hours: "5 Jam",
+        summary: "Terlibat sebagai ahli jawatankuasa (JK Pengurusan Tempat) dalam pelaksanaan Kursus Pertolongan Cemas Tahun 2026 bersama pegawai JPAM. Penglibatan merangkumi membantu menguruskan keperluan program, menyelaras perjalanan aktiviti serta memastikan urusan sepanjang kursus berjalan dengan lancar. Kursus ini turut memberikan pendedahan berkaitan pengetahuan dan kemahiran asas pertolongan cemas serta menyokong SDG 3.",
+        reflection: "Melalui penglibatan dalam kursus ini, saya dapat meningkatkan kemahiran bekerja dalam kumpulan, berkomunikasi dan melaksanakan tanggungjawab yang diberikan. Saya juga berpeluang menambah pengetahuan tentang kepentingan ilmu pertolongan cemas serta kesediaan menghadapi situasi kecemasan. Pengalaman ini membantu meningkatkan keyakinan diri dalam menguruskan sesuatu program.",
+        verifier: "Pn. Farihan Elyana Binti Zahari — Pensyarah Kursus / Pengarah Program"
+      },
+      6: {
+        bil: "Aktiviti Bil. 6 • Tahun 2025",
+        title: "Jawatankuasa Program Ekspedisi Mendaki & Rekreasi Alam Bukit Tok Dun",
+        date: "11 Oktober 2025",
+        place: "Sekitar PTSS & Bukit Tok Dun, Arau, Perlis",
+        hours: "8 Jam",
+        summary: "Terlibat sebagai ahli jawatankuasa (JK Keselamatan dan Kebajikan) dalam Program Ekspedisi Mendaki & Rekreasi Alam Tahun 2025 yang melibatkan 71 orang peserta. Program ini melibatkan aktiviti pendakian dan rekreasi luar yang bertujuan memberikan pengalaman kepada peserta untuk meneroka alam semula jadi, manakala penglibatan jawatankuasa merangkumi membantu urusan pengendalian, keselamatan dan kebajikan peserta agar aktiviti berjalan teratur dan lancar.",
+        reflection: "Melalui penglibatan dalam program ini, saya dapat meningkatkan kemahiran bekerjasama, berkomunikasi dan melaksanakan tanggungjawab dalam kumpulan. Selain itu, pengalaman ini memberikan pendedahan tentang kepentingan persediaan, disiplin dan pengurusan keselamatan semasa menjalankan aktiviti luar. Saya juga dapat meningkatkan keyakinan diri dalam melibatkan diri dengan program yang memerlukan kerjasama dan komitmen.",
+        verifier: "Laila Binti Musa C.A (M) — Penolong Pesuruhjaya Daerah KSM PTSS"
+      }
+    };
+
+    let currentRefleksiId = 1;
+
+    function openRefleksiModal(id) {
+      currentRefleksiId = id;
+      const data = refleksiData[id];
+      if (!data) return;
+
+      document.getElementById('ref-badge').textContent = data.bil;
+      document.getElementById('ref-title').textContent = data.title;
+      document.getElementById('ref-date').textContent = data.date;
+      document.getElementById('ref-place').textContent = data.place;
+      document.getElementById('ref-hours').textContent = data.hours;
+      document.getElementById('ref-summary').textContent = data.summary;
+      document.getElementById('ref-reflection').textContent = data.reflection;
+      document.getElementById('ref-verifier').textContent = data.verifier;
+
+      // Kawal keadaan butang Sebelumnya / Seterusnya
+      const prevBtn = document.getElementById('ref-prev-btn');
+      const nextBtn = document.getElementById('ref-next-btn');
+      prevBtn.disabled = (id <= 1);
+      prevBtn.classList.toggle('opacity-40', id <= 1);
+      prevBtn.classList.toggle('cursor-not-allowed', id <= 1);
+      nextBtn.disabled = (id >= 6);
+      nextBtn.classList.toggle('opacity-40', id >= 6);
+      nextBtn.classList.toggle('cursor-not-allowed', id >= 6);
+
+      openModal('modal-refleksi');
+    }
+
+    function navigateRefleksi(step) {
+      const nextId = currentRefleksiId + step;
+      if (nextId >= 1 && nextId <= 6) {
+        openRefleksiModal(nextId);
+      }
+    }
+
     // Data Peserta Ekspedisi Mendaki (71 orang daripada dokumen Lampiran 3)
     const pesertaMendaki = [
       { bil: 1, noPend: "18DHR23F2011", nama: "UMMU SYAFIAH ALIAH BINTI MOHD ZAMANI", extra: "Peserta", dept: "JPH" },
@@ -1097,6 +1312,7 @@ document.getElementById('noteForm').addEventListener('submit', function() {
     function renderTable(data) {
       const tbody = document.getElementById('participantTableBody');
       const countLabel = document.getElementById('visibleCount');
+      if (!tbody) return;
       tbody.innerHTML = '';
 
       if (data.length === 0) {
@@ -1108,11 +1324,11 @@ document.getElementById('noteForm').addEventListener('submit', function() {
             </td>
           </tr>
         `;
-        countLabel.textContent = '0';
+        if (countLabel) countLabel.textContent = '0';
         return;
       }
 
-      countLabel.textContent = data.length;
+      if (countLabel) countLabel.textContent = data.length;
 
       data.forEach(item => {
         const isCalon = item.nama.includes("NUR FIKRIYAH");
