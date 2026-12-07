@@ -508,7 +508,12 @@
     <section id="tab-persetiaan" class="tab-content hidden space-y-6">
       
       <!-- Persetiaan Card -->
-      <div class="bg-gradient-to-br from-amber-50 to-stone-100 rounded-xl border-2 border-scout-gold p-6 shadow-md text-center">
+      <div class="bg-gradient-to-br from-amber-50 to-stone-100 rounded-xl border-2 border-scout-gold p-6 shadow-md text-center relative">
+        <div class="flex justify-center sm:justify-end mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 no-print">
+          <button onclick="openRefleksiModal('persetiaan')" class="inline-flex items-center px-3.5 py-2 bg-scout-red hover:bg-red-900 text-white text-xs font-bold rounded-lg shadow transition">
+            <i class="fa-solid fa-lightbulb mr-1.5 text-amber-300"></i> Refleksi Persetiaan &amp; Undang-Undang
+          </button>
+        </div>
         <span class="text-xs uppercase font-bold tracking-widest text-scout-red">IKRAR KELANA</span>
         <h2 class="text-2xl font-black text-stone-900 mt-1 uppercase tracking-wide">PERSETIAAN PENGAKAP</h2>
         <p class="text-stone-600 text-sm mt-1 max-w-xl mx-auto italic">
@@ -1254,6 +1259,30 @@
   <!-- JavaScript Logik Interaktif -->
   <script>
     const refleksiData = {
+      persetiaan: {
+        badge: 'KOMPONEN 2.0 • TERAS KEPERIBADIAN',
+        title: 'Refleksi Persetiaan & 10 Undang-Undang Pengakap',
+        icon: 'fa-scroll',
+        headerClass: 'bg-gradient-to-r from-red-900 via-scout-red to-amber-900',
+        content: `
+          <div class="p-4 bg-red-50/80 rounded-xl border border-red-200">
+            <h4 class="font-bold text-red-950 text-sm mb-1.5 flex items-center">
+              <i class="fa-solid fa-hand-holding-heart text-scout-red mr-2"></i> Ikrar Dewasa yang Dipertanggungjawabkan
+            </h4>
+            <p class="text-stone-700">
+              Sebagai seorang Pengakap Kelana yang menginjak usia dewasa, melafazkan <strong>Persetiaan Pengakap</strong> bukan sekadar upacara rasmi pelantikan, tetapi merupakan satu aku janji moral yang mengikat diri saya kepada Tuhan, Raja, Negara, dan masyarakat. Setiap baris ikrar menuntut keikhlasan tindakan dalam kehidupan seharian.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-stone-900 text-sm">Penghayatan Dalam Kehidupan &amp; Khidmat Masyarakat:</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-stone-600">
+              <li><strong>Integriti &amp; Kepercayaan (Undang-Undang 1 &amp; 10):</strong> Prinsip <em>Dipercayai</em> serta <em>Suci Fikiran, Perkataan dan Perbuatan</em> menjadi panduan utama saya ketika menggalas amanah dalam organisasi Kelanasiswa di PTSS.</li>
+              <li><strong>Semangat Persaudaraan &amp; Kesukarelawanan (Undang-Undang 3 &amp; 4):</strong> Menjadikan diri sentiasa <em>Berguna</em> dan <em>Bersaudara</em> tanpa mengira latar belakang mendorong saya melibatkan diri secara aktif dalam kerja amal komuniti dan program kebajikan.</li>
+              <li><strong>Ketabahan &amp; Disiplin Diri (Undang-Undang 7, 8 &amp; 9):</strong> Sifat <em>Tabah Hati</em>, <em>Menurut Perintah</em>, dan <em>Berjimat</em> melatih saya untuk kekal tenang, rasional, dan berhemah apabila berdepan cabaran tugasan berkumpulan mahupun situasi kecemasan.</li>
+            </ul>
+          </div>
+        `
+      },
       agama: {
         badge: 'KOMPONEN 4.0 • KEROHANIAN',
         title: 'Refleksi Amalan Ajaran Agama Islam',
